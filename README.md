@@ -100,7 +100,7 @@ Two bilingual trips ship with the skill:
 
 | File | Trip | Live |
 |---|---|---|
-| [`tokyo-2027.json`](skills/where-to-stay/examples/tokyo-2027.json) | Tokyo, 5 nights in cherry-blossom week: four hotels in Shinjuku, Asakusa, Ginza and Shibuya vs. Narita, a 07:45 Fuji bus, teamLab and a Haneda flight. Transit minutes are typical times and prices are samples, so it's a demo, not a booking guide. | [open](https://Cupid0320.github.io/where-to-stay/tokyo.html) |
+| [`tokyo-2027.json`](skills/where-to-stay/examples/tokyo-2027.json) | Tokyo, 5 nights in cherry-blossom week: four hotels in Shinjuku, Asakusa, Ginza and Shibuya vs. Narita, a 07:45 Fuji bus, teamLab and a Haneda flight. All 36 hotel × stop times checked on Jorudan (weekday 14:00) and include walking at both ends; prices are samples. | [open](https://Cupid0320.github.io/where-to-stay/tokyo.html) |
 | [`europe-2026.json`](skills/where-to-stay/examples/europe-2026.json) | A real trip, Barcelona → Budapest → Vienna, nine hotels, researched in August 2026. Prices converted from CNY to EUR. | [open](https://Cupid0320.github.io/where-to-stay/) |
 
 Build any trip file yourself:
