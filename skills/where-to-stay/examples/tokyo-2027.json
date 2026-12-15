@@ -1,0 +1,235 @@
+{
+  "id": "tokyo-2027",
+  "title": { "en": "Where to stay · Tokyo", "zh": "住哪儿，路上花多久 · 东京" },
+  "currency": "¥",
+  "checked": { "en": "Dec 2026", "zh": "2026-12" },
+  "sourceNote": {
+    "en": "Demo data. Transit minutes are typical weekday-daytime door-to-door times, rounded; check a route planner before booking. Review scores from Booking, Agoda, Trip.com, Rakuten and Hotels.com listings (Dec 2026). Prices are sample cherry-blossom-week rates; type in your own.",
+    "zh": "示例数据。公交耗时为工作日白天的常规门到门时间（已取整），订房前请用导航再核一遍。口碑取自 Booking / Agoda / Trip.com / 乐天 / Hotels.com 页面（2026-12）。价格是樱花周的示例房价，请改成你看到的。"
+  },
+  "weights": { "transit": 50, "reviews": 30, "price": 20 },
+  "cities": [
+    {
+      "id": "tyo",
+      "name": { "en": "Tokyo", "zh": "东京" },
+      "dates": { "en": "3–8 APR", "zh": "4.3–4.8" },
+      "eyebrow": { "en": "Tokyo · 3–8 Apr 2027 · cherry blossom week", "zh": "Tokyo · 2027.4.3–4.8 · 樱花季" },
+      "title": { "en": "Where to stay in Tokyo", "zh": "东京住哪儿" },
+      "lede": {
+        "en": "Four hotels in four different neighbourhoods — Shinjuku, Asakusa, Ginza, Shibuya — scored on the trips this week actually makes: land at Narita, a 07:45 bus to Mt Fuji, a 9am teamLab slot, and a morning flight out of Haneda.",
+        "zh": "四家酒店分别在新宿、浅草、银座、涩谷，按这一周真实要跑的路线打分：成田落地、7:45 去富士山的巴士、早上 9 点的 teamLab 场次、羽田的早班机。"
+      },
+      "nights": 5,
+      "days": [
+        [{ "en": "Sat 3", "zh": "4.3 六" }, { "en": "Land at Narita", "zh": "成田落地" }],
+        [{ "en": "Sun 4", "zh": "4.4 日" }, { "en": "Asakusa + Akihabara", "zh": "浅草 + 秋叶原" }],
+        [{ "en": "Mon 5", "zh": "4.5 一" }, { "en": "Mt Fuji day trip", "zh": "富士山一日游" }],
+        [{ "en": "Tue 6", "zh": "4.6 二" }, { "en": "teamLab + Tsukiji", "zh": "teamLab + 筑地" }],
+        [{ "en": "Wed 7", "zh": "4.7 三" }, { "en": "Harajuku + Shibuya", "zh": "原宿 + 涩谷" }],
+        [{ "en": "Thu 8", "zh": "4.8 四" }, { "en": "Fly out of Haneda", "zh": "羽田离开" }]
+      ],
+      "mapRadiusKm": 9,
+      "legs": { "nrt": 1, "hnd": 1, "sensoji": 1, "akiba": 1, "busta": 2, "teamlab": 1, "tsukiji": 1, "meiji": 1, "shibuya": 2 },
+      "events": [
+        {
+          "dest": "nrt", "type": "return", "at": "15:45", "buffer": 45, "alertOver": 75,
+          "label": { "en": "Sat: at the hotel after landing", "zh": "4/3 落地后到酒店" },
+          "why": { "en": "land 15:45 · 45 min immigration + {min} min", "zh": "15:45 落地 · 入境取行李 45 分 + 路上 {min} 分" }
+        },
+        {
+          "dest": "busta", "type": "arrive", "at": "07:45", "buffer": 15,
+          "label": { "en": "Mon: leave for the 07:45 Fuji bus", "zh": "4/5 出门赶 7:45 去富士山的巴士" },
+          "why": { "en": "Busta Shinjuku 4F · {min} min + 15 min to find the gate", "zh": "新宿 Busta 4 楼 · 路上 {min} 分 + 15 分找站台" }
+        },
+        {
+          "dest": "teamlab", "type": "arrive", "at": "09:00", "buffer": 10,
+          "label": { "en": "Tue: leave for teamLab Planets", "zh": "4/6 出门去 teamLab Planets" },
+          "why": { "en": "09:00 timed entry · {min} min + 10 min queue", "zh": "9:00 场次 · 路上 {min} 分 + 10 分排队" }
+        },
+        {
+          "dest": "hnd", "type": "arrive", "at": "10:30", "buffer": 120, "alertOver": 50,
+          "label": { "en": "Thu: leave for Haneda", "zh": "4/8 出门去羽田" },
+          "why": { "en": "10:30 flight · {min} min + 2 h check-in", "zh": "假设 10:30 起飞 · 路上 {min} 分 + 2 小时值机" }
+        }
+      ],
+      "destinations": [
+        { "id": "nrt", "name": { "en": "Narita Airport T1", "zh": "成田机场 T1" }, "short": { "en": "Narita", "zh": "成田" }, "sub": "NRT", "when": { "en": "land Sat", "zh": "4/3 落地" }, "weight": 1.5, "lat": 35.7720, "lng": 140.3929, "query": "Narita International Airport Terminal 1" },
+        { "id": "hnd", "name": { "en": "Haneda Airport T3", "zh": "羽田机场 T3" }, "short": { "en": "Haneda", "zh": "羽田" }, "sub": "HND", "when": { "en": "fly Thu", "zh": "4/8 离开" }, "weight": 1.5, "lat": 35.5443, "lng": 139.7687, "query": "Haneda Airport Terminal 3" },
+        { "id": "sensoji", "name": { "en": "Sensō-ji", "zh": "浅草寺" }, "short": "Sensō-ji", "sub": "ASAKUSA", "when": { "en": "Sun", "zh": "4/4" }, "weight": 1, "lat": 35.7148, "lng": 139.7967, "query": "Senso-ji, Asakusa, Tokyo" },
+        { "id": "akiba", "name": { "en": "Akihabara", "zh": "秋叶原" }, "short": { "en": "Akihabara", "zh": "秋叶原" }, "sub": "ELECTRIC TOWN", "when": { "en": "Sun", "zh": "4/4" }, "weight": 0.8, "lat": 35.6984, "lng": 139.7731, "query": "Akihabara Station, Tokyo" },
+        { "id": "busta", "name": { "en": "Busta Shinjuku (Fuji bus)", "zh": "新宿 Busta（富士山巴士）" }, "short": "Busta", "sub": "SHINJUKU EXPRESSWAY BUS TERMINAL", "when": { "en": "Mon 07:45", "zh": "4/5 7:45" }, "weight": 1.2, "lat": 35.6885, "lng": 139.7006, "query": "Busta Shinjuku" },
+        { "id": "teamlab", "name": "teamLab Planets", "short": "teamLab", "sub": "TOYOSU", "when": { "en": "Tue 09:00", "zh": "4/6 9:00" }, "weight": 1, "lat": 35.6491, "lng": 139.7898, "query": "teamLab Planets TOKYO" },
+        { "id": "tsukiji", "name": { "en": "Tsukiji Outer Market", "zh": "筑地场外市场" }, "short": { "en": "Tsukiji", "zh": "筑地" }, "sub": "TSUKIJI", "when": { "en": "Tue lunch", "zh": "4/6 午饭" }, "weight": 0.8, "lat": 35.6655, "lng": 139.7707, "query": "Tsukiji Outer Market" },
+        { "id": "meiji", "name": { "en": "Meiji Jingū", "zh": "明治神宫" }, "short": { "en": "Meiji Jingū", "zh": "明治神宫" }, "sub": "HARAJUKU", "when": { "en": "Wed", "zh": "4/7" }, "weight": 1, "lat": 35.6764, "lng": 139.6993, "query": "Meiji Jingu, Tokyo" },
+        { "id": "shibuya", "name": { "en": "Shibuya Crossing", "zh": "涩谷十字路口" }, "short": { "en": "Shibuya", "zh": "涩谷" }, "sub": "SCRAMBLE", "when": { "en": "Wed + an evening", "zh": "4/7 + 某个晚上" }, "weight": 1, "lat": 35.6595, "lng": 139.7005, "query": "Shibuya Scramble Crossing" }
+      ],
+      "lineColors": {
+        "JY": "#80C241", "JB": "#FFD400", "JC": "#F15A22", "NEX": "#C1272D",
+        "G": "#FF9500", "M": "#F62E36", "H": "#9CAEB7", "Y": "#C1A470", "C": "#00BB85", "Z": "#8F76D6", "F": "#9C5E31",
+        "A": "#EC6E65", "E": "#B6007A",
+        "U": "#1E9BD7", "TX": "#2E3192", "KS": "#005AAA", "KK": "#E5171F"
+      },
+      "hotels": [
+        {
+          "id": "gracery-shinjuku",
+          "name": "Hotel Gracery Shinjuku",
+          "short": "Gracery",
+          "address": "1-19-1 Kabukicho, Shinjuku-ku, Tokyo",
+          "area": { "en": "Kabukicho, Shinjuku", "zh": "新宿 · 歌舞伎町" },
+          "station": { "en": "Seibu-Shinjuku 3 min · JR Shinjuku 8 min", "zh": "西武新宿站步行 3 分 · JR 新宿站 8 分" },
+          "lines": ["JY", "JB", "JC", "E"],
+          "lat": 35.6950, "lng": 139.7019,
+          "price": 32000, "priceBasis": "night",
+          "transit": {
+            "nrt": { "min": 95, "lines": ["NEX"], "note": { "en": "Narita Express to Shinjuku + 10 min walk", "zh": "成田特快到新宿 + 步行 10 分" } },
+            "hnd": { "min": 55, "lines": ["KK", "JY"], "note": { "en": "Keikyu → Shinagawa → Yamanote", "zh": "京急 → 品川换山手线" } },
+            "sensoji": { "min": 40, "lines": ["JC", "G"], "note": { "en": "Chūō Line → Kanda → Ginza Line", "zh": "中央线 → 神田换银座线" } },
+            "akiba": { "min": 30, "lines": ["JB"], "note": { "en": "Chūō-Sōbu Line, no changes", "zh": "总武线直达" } },
+            "busta": { "min": 12, "lines": [], "note": { "en": "walk through the station", "zh": "穿过车站步行" } },
+            "teamlab": { "min": 55, "lines": ["E", "U"], "note": { "en": "Ōedo Line → Shiodome → Yurikamome", "zh": "大江户线 → 汐留换百合海鸥线" } },
+            "tsukiji": { "min": 30, "lines": ["E"], "note": { "en": "Ōedo Line direct to Tsukijishijō", "zh": "大江户线直达筑地市场站" } },
+            "meiji": { "min": 18, "lines": ["JY"], "note": { "en": "Yamanote to Harajuku", "zh": "山手线到原宿" } },
+            "shibuya": { "min": 20, "lines": ["JY"], "note": { "en": "Yamanote, 7 min ride", "zh": "山手线 7 分钟" } }
+          },
+          "reviews": {
+            "checked": { "en": "Dec 2026", "zh": "2026-12" },
+            "sources": [
+              { "name": "Booking", "score": 8.4, "scale": 10, "url": "https://www.booking.com/hotel/jp/gracery-shinjuku.html" },
+              { "name": "Hotels.com", "score": 9.0, "scale": 10 }
+            ],
+            "pros": { "en": "Location is the headline in reviews — the <b>Godzilla hotel</b>, a few minutes from Shinjuku Station and Busta.", "zh": "评论里最常夸的是位置：就是那家<b>哥斯拉酒店</b>，离新宿站和 Busta 都只有几分钟。" },
+            "cons": { "en": "Small rooms are the recurring complaint, and it sits inside Kabukicho, Shinjuku's nightlife district.", "zh": "最常见的抱怨是房间小；酒店就在新宿的夜生活区歌舞伎町里面。" }
+          }
+        },
+        {
+          "id": "richmond-asakusa",
+          "name": "Richmond Hotel Premier Asakusa International",
+          "short": "Richmond Asakusa",
+          "address": "2-6-7 Asakusa, Taito-ku, Tokyo",
+          "area": { "en": "Asakusa, Taitō", "zh": "台东区 · 浅草" },
+          "station": { "en": "Tsukuba Express Asakusa, 1 min walk", "zh": "筑波快线浅草站步行 1 分" },
+          "lines": ["TX", "G", "A"],
+          "lat": 35.7138, "lng": 139.7930,
+          "price": 24000, "priceBasis": "night",
+          "transit": {
+            "nrt": { "min": 70, "lines": ["KS", "A"], "note": { "en": "Access Express runs straight through to Asakusa", "zh": "Access 特急直通浅草，不用换乘" } },
+            "hnd": { "min": 45, "lines": ["KK", "A"], "note": { "en": "Keikyu through-service to Asakusa", "zh": "京急直通运行到浅草" } },
+            "sensoji": { "min": 8, "lines": [], "note": { "en": "walk", "zh": "步行" } },
+            "akiba": { "min": 12, "lines": ["TX"], "note": { "en": "Tsukuba Express, 4 min ride", "zh": "筑波快线 4 分钟" } },
+            "busta": { "min": 45, "lines": ["TX", "JB"], "note": { "en": "TX → Akihabara → Chūō-Sōbu", "zh": "筑波快线 → 秋叶原换总武线" } },
+            "teamlab": { "min": 50, "lines": ["G", "Y", "U"], "note": { "en": "Ginza Line → Yūrakuchō Line → Yurikamome", "zh": "银座线 → 有乐町线 → 百合海鸥线" } },
+            "tsukiji": { "min": 30, "lines": ["A", "H"], "note": { "en": "Asakusa Line → Higashi-Ginza → Hibiya Line", "zh": "浅草线 → 东银座换日比谷线" } },
+            "meiji": { "min": 45, "lines": ["G", "C"], "note": { "en": "Ginza Line → Omotesandō → Chiyoda Line", "zh": "银座线 → 表参道换千代田线" } },
+            "shibuya": { "min": 40, "lines": ["G"], "note": { "en": "Ginza Line end to end", "zh": "银座线坐到底" } }
+          },
+          "reviews": {
+            "checked": { "en": "Dec 2026", "zh": "2026-12" },
+            "sources": [
+              { "name": "Agoda", "score": 9.0, "scale": 10, "count": "16,253" },
+              { "name": "Trip.com", "score": 9.2, "scale": 10, "count": "1,350" }
+            ],
+            "sub": { "Staff": 9.3, "Clean": 9.2, "Location": 9.1, "Facilities": 8.9 },
+            "pros": { "en": "Service (9.3) and cleanliness (9.2) are its strongest Agoda sub-scores, from a very large review pool.", "zh": "Agoda 上服务 9.3、清洁 9.2 是它最强的分项，而且评论样本非常大。" },
+            "cons": { "en": "No Booking.com score surfaced in our check. And everything on the west side — Shibuya, Harajuku, the Fuji bus — is 40+ minutes away.", "zh": "这次没查到 Booking 分数。西边的涩谷、原宿和富士山巴士都要 40 分钟以上。" }
+          }
+        },
+        {
+          "id": "mitsui-ginza",
+          "name": "Mitsui Garden Hotel Ginza Premier",
+          "short": "Mitsui Ginza",
+          "address": "8-13-1 Ginza, Chuo-ku, Tokyo",
+          "area": { "en": "Ginza 8-chōme, next to Shimbashi", "zh": "银座八丁目 · 紧挨新桥" },
+          "station": { "en": "Shimbashi, 4 min walk", "zh": "新桥站步行 4 分" },
+          "lines": ["JY", "G", "A", "U"],
+          "lat": 35.6667, "lng": 139.7618,
+          "price": 38000, "priceBasis": "night",
+          "transit": {
+            "nrt": { "min": 75, "lines": ["KS", "A"], "note": { "en": "Access Express straight to Shimbashi", "zh": "Access 特急直通新桥" } },
+            "hnd": { "min": 35, "lines": ["KK", "A"], "note": { "en": "Keikyu through-service to Shimbashi", "zh": "京急直通运行到新桥" } },
+            "sensoji": { "min": 30, "lines": ["G"], "note": { "en": "Ginza Line, no changes", "zh": "银座线直达" } },
+            "akiba": { "min": 18, "lines": ["JY"], "note": { "en": "Yamanote, 8 min ride", "zh": "山手线 8 分钟" } },
+            "busta": { "min": 35, "lines": ["G", "M"], "note": { "en": "Ginza Line → Akasaka-mitsuke → Marunouchi", "zh": "银座线 → 赤坂见附换丸之内线" } },
+            "teamlab": { "min": 40, "lines": ["U"], "note": { "en": "Yurikamome from Shimbashi, no changes", "zh": "新桥坐百合海鸥线直达" } },
+            "tsukiji": { "min": 15, "lines": [], "note": { "en": "walk", "zh": "步行" } },
+            "meiji": { "min": 30, "lines": ["G", "C"], "note": { "en": "Ginza Line → Omotesandō → Chiyoda Line", "zh": "银座线 → 表参道换千代田线" } },
+            "shibuya": { "min": 28, "lines": ["G"], "note": { "en": "Ginza Line, no changes", "zh": "银座线直达" } }
+          },
+          "reviews": {
+            "checked": { "en": "Dec 2026", "zh": "2026-12" },
+            "sources": [
+              { "name": "Booking", "score": 8.8, "scale": 10, "url": "https://www.booking.com/hotel/jp/mitsui-garden-ginza-premier-chuo.html" },
+              { "name": "Trip.com", "score": 9.2, "scale": 10, "count": "1,138" },
+              { "name": { "en": "Rakuten Travel", "zh": "乐天旅游" }, "score": 4.5, "scale": 5, "count": "362" }
+            ],
+            "pros": { "en": "Consistently high across three sites, including Rakuten (mostly domestic guests). Listed in the Michelin Guide's hotel selection.", "zh": "三个平台分数都高，包括以日本本地客人为主的乐天。被米其林指南收录。" },
+            "cons": { "en": "Second most expensive of the four. The Fuji bus means a 35-minute ride before 07:45.", "zh": "四家里第二贵。去富士山那天要在 7:45 前先坐 35 分钟车。" }
+          }
+        },
+        {
+          "id": "shibuya-stream",
+          "name": "SHIBUYA STREAM HOTEL",
+          "short": "Shibuya Stream",
+          "address": "3-21-3 Shibuya, Shibuya-ku, Tokyo",
+          "area": { "en": "Shibuya, south side of the station", "zh": "涩谷 · 车站南侧" },
+          "station": { "en": "Shibuya, connected by deck (3 min)", "zh": "涩谷站，天桥直连（3 分）" },
+          "lines": ["JY", "G", "Z", "F"],
+          "lat": 35.6576, "lng": 139.7027,
+          "price": 52000, "priceBasis": "night",
+          "transit": {
+            "nrt": { "min": 90, "lines": ["NEX"], "note": { "en": "Narita Express to Shibuya", "zh": "成田特快直达涩谷" } },
+            "hnd": { "min": 45, "lines": ["JY", "KK"], "note": { "en": "Yamanote → Shinagawa → Keikyu", "zh": "山手线 → 品川换京急" } },
+            "sensoji": { "min": 40, "lines": ["G"], "note": { "en": "Ginza Line end to end", "zh": "银座线坐到底" } },
+            "akiba": { "min": 35, "lines": ["JY"], "note": { "en": "Yamanote around the loop", "zh": "山手线绕半圈" } },
+            "busta": { "min": 20, "lines": ["JY"], "note": { "en": "Yamanote, 7 min ride", "zh": "山手线 7 分钟" } },
+            "teamlab": { "min": 45, "lines": ["Z", "Y", "U"], "note": { "en": "Hanzōmon → Nagatachō → Yūrakuchō → Yurikamome", "zh": "半藏门线 → 永田町换有乐町线 → 百合海鸥线" } },
+            "tsukiji": { "min": 35, "lines": ["G", "H"], "note": { "en": "Ginza Line → Ginza → Hibiya Line", "zh": "银座线 → 银座换日比谷线" } },
+            "meiji": { "min": 15, "lines": ["JY"], "note": { "en": "Yamanote, one stop to Harajuku", "zh": "山手线一站到原宿" } },
+            "shibuya": { "min": 5, "lines": [], "note": { "en": "walk", "zh": "步行" } }
+          },
+          "reviews": {
+            "checked": { "en": "Dec 2026", "zh": "2026-12" },
+            "sources": [
+              { "name": "Booking", "score": 9.0, "scale": 10, "url": "https://www.booking.com/hotel/jp/shibuya-stream-excel-tokyu.html" }
+            ],
+            "pros": { "en": "Highest Booking score of the four, and connected straight into Shibuya Station.", "zh": "四家里 Booking 分最高，和涩谷站直接连通。" },
+            "cons": { "en": "Most expensive by a wide margin. Renamed from Shibuya Stream Excel Hotel Tokyu, so older reviews use the old name.", "zh": "价格明显最贵。原名 Shibuya Stream Excel Hotel Tokyu，老评论用的还是旧名字。" }
+          }
+        }
+      ],
+      "notes": [
+        {
+          "tone": "warn",
+          "title": { "en": "Narita is far from everyone — but not equally far", "zh": "成田离哪儿都远，但远得不一样" },
+          "chips": ["KS", "A", "NEX"],
+          "body": [
+            { "en": "From Asakusa and Ginza the <b>Access Express</b> runs straight onto the Toei Asakusa Line: no changes, cheaper than the NEX.", "zh": "浅草和银座这两家，<b>Access 特急</b>直通都营浅草线，不用换乘，比成田特快便宜。" },
+            { "en": "Shinjuku and Shibuya ride the Narita Express (reserved seats) — about 90 minutes either way.", "zh": "新宿和涩谷要坐成田特快（对号座），单程都在 90 分钟左右。" }
+          ]
+        },
+        {
+          "tone": "warn",
+          "title": { "en": "The 07:45 Fuji bus decides your Monday", "zh": "7:45 的富士山巴士决定了你周一几点起" },
+          "body": [
+            { "en": "Busta Shinjuku is the expressway bus terminal on top of Shinjuku Station (4F). Staying in Asakusa means leaving around <b>06:45</b>.", "zh": "新宿 Busta 是在新宿站上方 4 楼的高速巴士总站。住浅草的话大约 <b>6:45</b> 就得出门。" }
+          ]
+        },
+        {
+          "tone": "good",
+          "title": { "en": "Haneda is easy from the east side", "zh": "住东边，去羽田很轻松" },
+          "chips": ["KK", "A"],
+          "body": [
+            { "en": "Keikyu trains run through onto the Asakusa Line, so Shimbashi (Ginza) and Asakusa have a one-seat ride to the airport.", "zh": "京急和浅草线直通运行，新桥（银座）和浅草都能一趟车坐到机场。" }
+          ]
+        },
+        {
+          "tone": "",
+          "title": { "en": "Read the letters on the signs", "zh": "看懂站牌上的字母" },
+          "chips": ["G", "A", "JY", "U"],
+          "body": [
+            { "en": "Every line has a letter and every station a number (G-09 = Ginza Line, stop 9). One Suica or PASMO card works on all of them, Yurikamome included.", "zh": "每条线一个字母，每个站一个编号（G-09 = 银座线第 9 站）。一张 Suica 或 PASMO 卡全部通用，百合海鸥线也可以。" }
+          ]
+        }
+      ]
+    }
+  ]
+}

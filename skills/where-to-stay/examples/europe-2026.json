@@ -1,0 +1,2470 @@
+{
+ "id": "europe-2026",
+ "title": {
+  "en": "Where to stay · Barcelona → Budapest → Vienna",
+  "zh": "住哪儿，路上花多久 · 巴塞罗那 → 布达佩斯 → 维也纳"
+ },
+ "currency": "€",
+ "checked": {
+  "en": "Aug 2026",
+  "zh": "2026-08"
+ },
+ "sourceNote": {
+  "en": "Transit minutes from Google Maps (weekday afternoon). Reviews from Booking, Google and Tripadvisor. Prices converted from CNY.",
+  "zh": "公交耗时取自 Google Maps 工作日午后路线；口碑取自 Booking / Google / Tripadvisor。 价格由人民币折算为欧元。"
+ },
+ "weights": {
+  "transit": 50,
+  "reviews": 30,
+  "price": 20
+ },
+ "cities": [
+  {
+   "id": "bcn",
+   "name": {
+    "en": "Barcelona",
+    "zh": "巴塞罗那"
+   },
+   "dates": {
+    "en": "26–30 SEP",
+    "zh": "9.26–9.30"
+   },
+   "eyebrow": {
+    "en": "Barcelona · 26–30 Sep 2026 · La Mercè festival",
+    "zh": "Barcelona · 26–30 set 2026 · La Mercè"
+   },
+   "title": {
+    "en": "Where to stay in Barcelona",
+    "zh": "巴塞罗那住哪儿"
+   },
+   "lede": {
+    "en": "Four shortlisted hotels, scored on the trips this itinerary actually makes: the airport twice, a 9am coach to Tossa de Mar, the La Mercè fireworks on Bogatell beach, and a Gaudí day.",
+    "zh": "按 9/26–9/30 的实际行程，衡量每家候选酒店到机场、哥特区、Nord 巴士站、烟花海滩和高迪线的公共交通耗时。"
+   },
+   "nights": 4,
+   "days": [
+    [
+     {
+      "en": "Sat 26",
+      "zh": "9.26 六"
+     },
+     {
+      "en": "Arrive",
+      "zh": "抵达"
+     }
+    ],
+    [
+     {
+      "en": "Sun 27",
+      "zh": "9.27 日"
+     },
+     {
+      "en": "Tossa + fireworks",
+      "zh": "Tossa + 烟花"
+     }
+    ],
+    [
+     {
+      "en": "Mon 28",
+      "zh": "9.28 一"
+     },
+     {
+      "en": "Gaudí day",
+      "zh": "高迪主线"
+     }
+    ],
+    [
+     {
+      "en": "Tue 29",
+      "zh": "9.29 二"
+     },
+     {
+      "en": "Free day",
+      "zh": "自由日"
+     }
+    ],
+    [
+     {
+      "en": "Wed 30",
+      "zh": "9.30 三"
+     },
+     {
+      "en": "Fly to Budapest",
+      "zh": "飞布达佩斯"
+     }
+    ]
+   ],
+   "mapRadiusKm": 7,
+   "destinations": [
+    {
+     "id": "airport",
+     "name": {
+      "en": "Airport T1",
+      "zh": "机场 T1"
+     },
+     "short": {
+      "en": "Airport",
+      "zh": "机场"
+     },
+     "sub": "BCN EL PRAT",
+     "when": {
+      "en": "arrive 26 · leave 30",
+      "zh": "9/26 抵达 · 9/30 离开"
+     },
+     "weight": 1.5,
+     "lat": 41.2889,
+     "lng": 2.0731,
+     "query": "Barcelona El Prat Airport Terminal 1"
+    },
+    {
+     "id": "gothic",
+     "name": {
+      "en": "Gothic Quarter",
+      "zh": "哥特区"
+     },
+     "short": "Gothic Quarter",
+     "sub": "PL. DE SANT JAUME",
+     "when": {
+      "en": "Sat evening",
+      "zh": "9/26 傍晚"
+     },
+     "weight": 1,
+     "lat": 41.3825,
+     "lng": 2.177,
+     "query": "Plaça de Sant Jaume, Barcelona"
+    },
+    {
+     "id": "nord",
+     "name": {
+      "en": "Nord bus station",
+      "zh": "Nord 巴士站"
+     },
+     "short": "Nord",
+     "sub": "ARC DE TRIOMF",
+     "when": {
+      "en": "Sun 9:00 · coach to Tossa",
+      "zh": "9/27 早 · 去 Tossa"
+     },
+     "weight": 1.2,
+     "lat": 41.3945,
+     "lng": 2.183,
+     "query": "Estació d'Autobusos Barcelona Nord"
+    },
+    {
+     "id": "bogatell",
+     "name": {
+      "en": "Bogatell beach",
+      "zh": "Bogatell 海滩"
+     },
+     "short": "Bogatell",
+     "sub": {
+      "en": "FIREWORKS SITE",
+      "zh": "烟花燃放点"
+     },
+     "when": {
+      "en": "Sun night · Piromusical",
+      "zh": "9/27 夜 · Piromusical"
+     },
+     "weight": 1.5,
+     "lat": 41.393,
+     "lng": 2.205,
+     "query": "Platja del Bogatell, Barcelona"
+    },
+    {
+     "id": "guell",
+     "name": {
+      "en": "Park Güell",
+      "zh": "奎尔公园"
+     },
+     "sub": {
+      "en": "GAUDÍ",
+      "zh": "PARK GÜELL"
+     },
+     "when": {
+      "en": "Mon morning",
+      "zh": "9/28 上午"
+     },
+     "weight": 0.8,
+     "lat": 41.4145,
+     "lng": 2.1527,
+     "query": "Park Güell, Barcelona"
+    },
+    {
+     "id": "sagrada",
+     "name": {
+      "en": "Sagrada Família",
+      "zh": "圣家堂"
+     },
+     "sub": {
+      "en": "GAUDÍ",
+      "zh": "SAGRADA FAMÍLIA"
+     },
+     "when": {
+      "en": "Mon afternoon",
+      "zh": "9/28 下午"
+     },
+     "weight": 1,
+     "lat": 41.4036,
+     "lng": 2.1744,
+     "query": "Sagrada Familia, Barcelona"
+    },
+    {
+     "id": "gracia",
+     "name": {
+      "en": "Passeig de Gràcia",
+      "zh": "格拉西亚大道"
+     },
+     "short": {
+      "en": "Pg. de Gràcia",
+      "zh": "格拉西亚"
+     },
+     "sub": {
+      "en": "CASA BATLLÓ · LA PEDRERA",
+      "zh": "巴特罗 + 米拉之家"
+     },
+     "when": {
+      "en": "Mon night",
+      "zh": "9/28 晚"
+     },
+     "weight": 0.6,
+     "lat": 41.3915,
+     "lng": 2.165,
+     "query": "Passeig de Gràcia, Barcelona"
+    },
+    {
+     "id": "barceloneta",
+     "name": {
+      "en": "Barceloneta beach",
+      "zh": "巴塞罗内塔海滩"
+     },
+     "short": "Barceloneta",
+     "sub": {
+      "en": "FREE DAY OPTION",
+      "zh": "自由日候选"
+     },
+     "when": {
+      "en": "Tue",
+      "zh": "9/29"
+     },
+     "weight": 0.4,
+     "lat": 41.3785,
+     "lng": 2.1925,
+     "query": "Platja de la Barceloneta, Barcelona"
+    },
+    {
+     "id": "montjuic",
+     "name": {
+      "en": "Montjuïc",
+      "zh": "蒙特惠奇山"
+     },
+     "sub": {
+      "en": "MAGIC FOUNTAIN · MIRÓ",
+      "zh": "魔法喷泉 / 米罗"
+     },
+     "when": {
+      "en": "Tue option",
+      "zh": "9/29 自由日候选"
+     },
+     "weight": 0,
+     "lat": 41.3712,
+     "lng": 2.1517,
+     "query": "Font Màgica de Montjuïc, Barcelona"
+    },
+    {
+     "id": "calasaconca",
+     "name": "Cala sa Conca",
+     "sub": "S'AGARÓ · 95 KM",
+     "when": {
+      "en": "day-trip idea",
+      "zh": "9/26 备选（远）"
+     },
+     "weight": 0,
+     "lat": 41.8037,
+     "lng": 3.045,
+     "query": "Cala Sa Conca, S'Agaró"
+    }
+   ],
+   "legs": {
+    "airport": 2,
+    "gothic": 2,
+    "nord": 2,
+    "bogatell": 2,
+    "guell": 1,
+    "gracia": 1
+   },
+   "events": [
+    {
+     "dest": "nord",
+     "type": "arrive",
+     "at": "09:00",
+     "buffer": 20,
+     "label": {
+      "en": "Sun: leave for the 9:00 coach to Tossa",
+      "zh": "9/27 出门赶 9:00 Nord 发车的 Tossa 巴士"
+     },
+     "why": {
+      "en": "{min} min ride + 20 min to buy tickets",
+      "zh": "路上 {min} 分 + 20 分买票缓冲"
+     }
+    },
+    {
+     "dest": "bogatell",
+     "type": "arrive",
+     "at": "20:30",
+     "buffer": 25,
+     "label": {
+      "en": "Sun: leave to grab a fireworks spot",
+      "zh": "9/27 出门去 Bogatell 占位"
+     },
+     "why": {
+      "en": "{min} min ride + 25 min to find a spot",
+      "zh": "路上 {min} 分 + 25 分找位子"
+     }
+    },
+    {
+     "dest": "bogatell",
+     "type": "return",
+     "at": "22:30",
+     "buffer": 35,
+     "alertOver": 45,
+     "label": {
+      "en": "Back at the hotel after the fireworks",
+      "zh": "烟花散场后回到酒店"
+     },
+     "why": {
+      "en": "ends 22:30 · {min} min + 35 min of crowds",
+      "zh": "22:30 散场 · 路上 {min} 分 + 35 分人流"
+     }
+    },
+    {
+     "dest": "guell",
+     "type": "arrive",
+     "at": "09:30",
+     "buffer": 15,
+     "label": {
+      "en": "Mon: leave for Park Güell",
+      "zh": "9/28 出门去奎尔公园"
+     },
+     "why": {
+      "en": "9:30 entry slot · {min} min + 15 min uphill",
+      "zh": "假设 9:30 入场 · 路上 {min} 分 + 15 分上山"
+     }
+    },
+    {
+     "dest": "airport",
+     "type": "arrive",
+     "at": "11:00",
+     "buffer": 120,
+     "label": {
+      "en": "Wed: leave for the airport",
+      "zh": "9/30 出门飞布达佩斯"
+     },
+     "why": {
+      "en": "11:00 flight · {min} min + 2 h check-in",
+      "zh": "假设 11:00 起飞 · 路上 {min} 分 + 2 小时值机"
+     }
+    }
+   ],
+   "lineColors": {
+    "6": "#E30613",
+    "24": "#E30613",
+    "59": "#E30613",
+    "L1": "#E1373B",
+    "L2": "#9B3E97",
+    "L3": "#00954F",
+    "L4": "#F5C400",
+    "L5": "#0079C1",
+    "L7": "#B5713E",
+    "L8": "#E5308A",
+    "L9S": "#FF7300",
+    "S1": "#1B77A8",
+    "S3": "#1B77A8",
+    "L86": "#7A8892",
+    "L95": "#7A8892",
+    "H*": "#0072BC",
+    "V*": "#00A94F",
+    "D20": "#7C3F98",
+    "A1": "#00478F",
+    "T4": "#0E9E9B",
+    "SARFA": "#2E7D63"
+   },
+   "hotels": [
+    {
+     "id": "hampton-fira",
+     "name": "Hampton by Hilton Barcelona Fira Gran Via",
+     "short": "Hampton Fira",
+     "address": "Plaça d'Europa 33, 08908 L'Hospitalet de Llobregat",
+     "area": {
+      "en": "L'Hospitalet · trade-fair district",
+      "zh": "L'Hospitalet · 会展区"
+     },
+     "station": {
+      "en": "Europa | Fira, 2 min walk",
+      "zh": "Europa | Fira（步行约 2 分钟）"
+     },
+     "lines": [
+      "L9S",
+      "L8",
+      "S3",
+      "L95"
+     ],
+     "lat": 41.3565,
+     "lng": 2.129,
+     "price": 162,
+     "priceBasis": "night",
+     "transit": {
+      "airport": {
+       "min": 34,
+       "lines": [
+        "L9S"
+       ],
+       "note": {
+        "en": "L9 Sud, no changes",
+        "zh": "L9 Sud 直达，零换乘"
+       }
+      },
+      "gothic": {
+       "min": 30,
+       "lines": [
+        "L95",
+        "L3"
+       ],
+       "note": {
+        "en": "L95 → L3 to Liceu",
+        "zh": "L95 → L3 Liceu"
+       }
+      },
+      "nord": {
+       "min": 29,
+       "lines": [
+        "L95",
+        "L1"
+       ],
+       "note": "L95 → L1 Arc de Triomf"
+      },
+      "bogatell": {
+       "min": 62,
+       "lines": [
+        "L95",
+        "H16"
+       ],
+       "note": {
+        "en": "L95 → H16, about an hour",
+        "zh": "L95 → H16，全程约 1 小时"
+       }
+      },
+      "guell": {
+       "min": 50,
+       "lines": [
+        "L95",
+        "L3",
+        "24"
+       ],
+       "note": {
+        "en": "→ L3 Lesseps → bus 24 uphill",
+        "zh": "→ L3 Lesseps → 24 路上山"
+       }
+      },
+      "sagrada": {
+       "min": 32,
+       "lines": [
+        "L9S",
+        "L5"
+       ],
+       "note": {
+        "en": "L9S → change at Collblanc for L5",
+        "zh": "L9S → Collblanc 换 L5"
+       }
+      },
+      "gracia": {
+       "min": 19,
+       "lines": [
+        "L95"
+       ],
+       "note": {
+        "en": "L95 direct",
+        "zh": "L95 直达"
+       }
+      },
+      "barceloneta": {
+       "min": 40,
+       "lines": [
+        "L95",
+        "D20"
+       ],
+       "note": "L95 → D20"
+      },
+      "calasaconca": {
+       "min": 125,
+       "lines": [
+        "L95",
+        "L1",
+        "SARFA"
+       ],
+       "note": {
+        "en": "via Nord, then Sarfa coach",
+        "zh": "经 Nord 站转 Sarfa 长途巴士"
+       }
+      }
+     },
+     "reviews": {
+      "checked": {
+       "en": "Aug 2026",
+       "zh": "2026-08"
+      },
+      "area": 3.5,
+      "sources": [
+       {
+        "name": "Booking",
+        "score": 8.5,
+        "scale": 10,
+        "count": "2,865"
+       },
+       {
+        "name": "Google",
+        "score": 4.3,
+        "scale": 5,
+        "count": "1,490"
+       }
+      ],
+      "sub": {
+       "Location": 8.7,
+       "Staff": 9,
+       "Clean": 9,
+       "Comfort": 9,
+       "Facilities": 8.8,
+       "Value": 8.2
+      },
+      "pros": {
+       "en": "Breakfast included, clean standardised rooms, metro at the door — popular with trade-fair visitors.",
+       "zh": "含早餐，房间干净标准化；紧邻 Europa | Fira 站，会展期间常客很多。"
+      },
+      "cons": {
+       "en": "Lowest Booking score of the four, and value (8.2) comes last too. Google rates the area only 3.5 for visitors.",
+       "zh": "四家里 Booking 总分最低，性价比 8.2 垫底；所在会展区 Google「适合游客」只有 3.5。"
+      }
+     }
+    },
+    {
+     "id": "indigo-espanya",
+     "name": "Hotel Indigo Barcelona Plaza España",
+     "short": "Indigo Espanya",
+     "address": "Gran Via de les Corts Catalanes 322, 08004 Barcelona",
+     "area": "Plaça d'Espanya",
+     "station": {
+      "en": "Espanya, 2 min walk · Aerobus stop at the door",
+      "zh": "Espanya（步行约 2 分钟）· Aerobus 站在门口"
+     },
+     "lines": [
+      "L1",
+      "L3",
+      "L8",
+      "S3",
+      "A1"
+     ],
+     "lat": 41.3753,
+     "lng": 2.1455,
+     "price": 194,
+     "priceBasis": "night",
+     "transit": {
+      "airport": {
+       "min": 25,
+       "lines": [
+        "A1"
+       ],
+       "note": {
+        "en": "Aerobus A1 from the door, €7.75",
+        "zh": "Aerobus A1 门口发车，€7.75"
+       }
+      },
+      "gothic": {
+       "min": 18,
+       "lines": [
+        "L3"
+       ],
+       "note": {
+        "en": "L3 Espanya → Liceu, direct",
+        "zh": "L3 Espanya → Liceu 直达"
+       }
+      },
+      "nord": {
+       "min": 15,
+       "lines": [
+        "L1"
+       ],
+       "note": {
+        "en": "L1 direct, 7 min ride",
+        "zh": "L1 直达，车程 7 分钟"
+       }
+      },
+      "bogatell": {
+       "min": 44,
+       "lines": [
+        "L1",
+        "V23"
+       ],
+       "note": "L1 → V23"
+      },
+      "guell": {
+       "min": 37,
+       "lines": [
+        "L3",
+        "24"
+       ],
+       "note": {
+        "en": "L3 → Lesseps, walk up",
+        "zh": "L3 → Lesseps，步行上山"
+       }
+      },
+      "sagrada": {
+       "min": 19,
+       "lines": [
+        "L3",
+        "L5"
+       ],
+       "note": {
+        "en": "L3 → Diagonal, change to L5",
+        "zh": "L3 → Diagonal 换 L5"
+       }
+      },
+      "gracia": {
+       "min": 11,
+       "lines": [
+        "L3"
+       ],
+       "note": {
+        "en": "L1 or L3, direct",
+        "zh": "L1 或 L3 直达"
+       }
+      },
+      "barceloneta": {
+       "min": 31,
+       "lines": [
+        "L1",
+        "L4"
+       ],
+       "note": {
+        "en": "L1 → Urquinaona, change to L4",
+        "zh": "L1 → Urquinaona 换 L4"
+       }
+      },
+      "calasaconca": {
+       "min": 110,
+       "lines": [
+        "L1",
+        "SARFA"
+       ],
+       "note": {
+        "en": "L1 to Nord, then Sarfa coach",
+        "zh": "L1 到 Nord 转 Sarfa"
+       }
+      }
+     },
+     "reviews": {
+      "checked": {
+       "en": "Aug 2026",
+       "zh": "2026-08"
+      },
+      "area": 4.1,
+      "sources": [
+       {
+        "name": "Booking",
+        "score": 8.9,
+        "scale": 10,
+        "count": "3,383"
+       },
+       {
+        "name": "Google",
+        "score": 4.3,
+        "scale": 5,
+        "count": "3,166"
+       },
+       {
+        "name": "Tripadvisor",
+        "score": 4.3,
+        "scale": 5,
+        "count": "2,280"
+       }
+      ],
+      "sub": {
+       "Location": 9.2,
+       "Staff": 9.3,
+       "Clean": 9.2,
+       "Comfort": 9.3,
+       "Facilities": 9.1,
+       "Value": 8.4
+      },
+      "pros": {
+       "en": "Highest Booking score of the four; first on location, staff and comfort. Guests keep mentioning the Aerobus stop outside.",
+       "zh": "四家里 Booking 最高，位置/服务/舒适都第一。Aerobus 就在门口，前台解决问题的好评很多。"
+      },
+      "cons": {
+       "en": "Breakfast gets crowded at peak time. Value (8.4) is its weakest sub-score — worth it for the location, but not cheap.",
+       "zh": "早餐高峰期人挤；性价比 8.4 是六项里最低的——对得起位置，但不便宜。"
+      }
+     }
+    },
+    {
+     "id": "zt-golden",
+     "name": "ZT The Golden Hotel Barcelona",
+     "short": "ZT Golden",
+     "address": "Carrer d'Àvila 135, 08018 Barcelona",
+     "area": "Poblenou / 22@",
+     "station": {
+      "en": "Glòries, 7 min walk · Bogatell (L4)",
+      "zh": "Glòries（步行约 7 分钟）· Bogatell L4"
+     },
+     "lines": [
+      "L1",
+      "L4",
+      "T4",
+      "V23"
+     ],
+     "lat": 41.3998,
+     "lng": 2.1893,
+     "price": 182,
+     "priceBasis": "night",
+     "transit": {
+      "airport": {
+       "min": 54,
+       "lines": [
+        "L1",
+        "A1"
+       ],
+       "note": {
+        "en": "L1 to the centre, then Aerobus",
+        "zh": "L1 到市中心换 Aerobus"
+       }
+      },
+      "gothic": {
+       "min": 20,
+       "lines": [
+        "L4"
+       ],
+       "note": {
+        "en": "L4 → Jaume I, direct",
+        "zh": "L4 → Jaume I 直达"
+       }
+      },
+      "nord": {
+       "min": 14,
+       "lines": [
+        "L1"
+       ],
+       "note": {
+        "en": "L1 from Glòries; 15 min on foot",
+        "zh": "L1 Glòries 直达；走路 15 分"
+       }
+      },
+      "bogatell": {
+       "min": 23,
+       "lines": [
+        "6"
+       ],
+       "note": {
+        "en": "bus 6 direct; 26 min on foot",
+        "zh": "6 路直达；走路 26 分"
+       }
+      },
+      "guell": {
+       "min": 38,
+       "lines": [
+        "V23",
+        "H6"
+       ],
+       "note": "V23 → H6"
+      },
+      "sagrada": {
+       "min": 18,
+       "lines": [
+        "L1",
+        "L2"
+       ],
+       "note": "L1 Glòries → L2"
+      },
+      "gracia": {
+       "min": 15,
+       "lines": [
+        "L1"
+       ],
+       "note": {
+        "en": "L1 direct",
+        "zh": "L1 直达"
+       }
+      },
+      "barceloneta": {
+       "min": 27,
+       "lines": [
+        "L4",
+        "59"
+       ],
+       "note": {
+        "en": "L4 → bus 59",
+        "zh": "L4 → 59 路"
+       }
+      },
+      "calasaconca": {
+       "min": 109,
+       "lines": [
+        "L1",
+        "SARFA"
+       ],
+       "note": {
+        "en": "L1 to Nord, then Sarfa coach",
+        "zh": "L1 到 Nord 转 Sarfa"
+       }
+      }
+     },
+     "reviews": {
+      "checked": {
+       "en": "Aug 2026",
+       "zh": "2026-08"
+      },
+      "area": 3.5,
+      "sources": [
+       {
+        "name": "Booking",
+        "score": 8.7,
+        "scale": 10,
+        "count": "2,794"
+       },
+       {
+        "name": "Google",
+        "score": 4.2,
+        "scale": 5,
+        "count": "1,619"
+       },
+       {
+        "name": "Tripadvisor",
+        "score": 4.3,
+        "scale": 5,
+        "count": "502"
+       }
+      ],
+      "sub": {
+       "Location": 8.6,
+       "Staff": 9,
+       "Clean": 9.1,
+       "Comfort": 9.1,
+       "Facilities": 8.9,
+       "Value": 8.3
+      },
+      "pros": {
+       "en": "Rooftop pool and terrace are the most-praised feature; big rooms, best Wi-Fi of the four. Closest to the fireworks.",
+       "zh": "天台泳池 + 露台视野被夸最多；房间宽敞，WiFi 四家最高。离烟花海滩最近。"
+      },
+      "cons": {
+       "en": "22@ is an office/residential district (area 3.5); some guests say they needed taxis or 15–25 min walks. Slowest to the airport.",
+       "zh": "22@ 是商务区，「适合游客」3.5；有住客说要打车或走 15–25 分钟。去机场最慢。"
+      }
+     }
+    },
+    {
+     "id": "exe-mitre",
+     "name": "Exe Mitre",
+     "short": "Exe Mitre",
+     "address": "Carrer de Bertran 9-15, 08023 Barcelona",
+     "area": {
+      "en": "Sant Gervasi, uphill",
+      "zh": "Sant Gervasi 半山"
+     },
+     "station": {
+      "en": "El Putxet (FGC L7), 5 min walk",
+      "zh": "El Putxet（FGC L7，步行约 5 分钟）"
+     },
+     "lines": [
+      "L7",
+      "S1",
+      "H6"
+     ],
+     "lat": 41.402,
+     "lng": 2.14,
+     "price": 137,
+     "priceBasis": "night",
+     "transit": {
+      "airport": {
+       "min": 60,
+       "lines": [
+        "L7",
+        "L5",
+        "L9S"
+       ],
+       "note": {
+        "en": "three changes",
+        "zh": "三段换乘"
+       }
+      },
+      "gothic": {
+       "min": 24,
+       "lines": [
+        "L7"
+       ],
+       "note": {
+        "en": "L7 to Catalunya, then 10 min walk",
+        "zh": "L7 到 Catalunya 再走 10 分钟"
+       }
+      },
+      "nord": {
+       "min": 28,
+       "lines": [
+        "L7",
+        "L1"
+       ],
+       "note": "L7 → L1"
+      },
+      "bogatell": {
+       "min": 58,
+       "lines": [
+        "L7",
+        "L5",
+        "V27"
+       ],
+       "note": {
+        "en": "three changes, nearly an hour",
+        "zh": "三段换乘，接近 1 小时"
+       }
+      },
+      "guell": {
+       "min": 19,
+       "lines": [
+        "H6"
+       ],
+       "note": {
+        "en": "H6 direct",
+        "zh": "H6 直达"
+       }
+      },
+      "sagrada": {
+       "min": 24,
+       "lines": [
+        "L7",
+        "L5"
+       ],
+       "note": {
+        "en": "L7 → Diagonal, change to L5",
+        "zh": "L7 → Diagonal 换 L5"
+       }
+      },
+      "gracia": {
+       "min": 17,
+       "lines": [
+        "L7"
+       ],
+       "note": {
+        "en": "L7 direct to Provença",
+        "zh": "L7 直达 Provença"
+       }
+      },
+      "barceloneta": {
+       "min": 47,
+       "lines": [
+        "H6",
+        "L4"
+       ],
+       "note": "H6 → L4"
+      },
+      "calasaconca": {
+       "min": 123,
+       "lines": [
+        "L7",
+        "L1",
+        "SARFA"
+       ],
+       "note": {
+        "en": "to Nord, then Sarfa coach",
+        "zh": "到 Nord 转 Sarfa"
+       }
+      }
+     },
+     "reviews": {
+      "checked": {
+       "en": "Aug 2026",
+       "zh": "2026-08"
+      },
+      "area": 3.3,
+      "sources": [
+       {
+        "name": "Booking",
+        "score": 8.7,
+        "scale": 10,
+        "count": "2,209"
+       },
+       {
+        "name": "Google",
+        "score": 4,
+        "scale": 5,
+        "count": "1,147"
+       }
+      ],
+      "sub": {
+       "Location": 8.6,
+       "Staff": 9.3,
+       "Clean": 9.1,
+       "Comfort": 9.1,
+       "Facilities": 8.8,
+       "Value": 8.6
+      },
+      "pros": {
+       "en": "Cheapest of the four, best value score (8.6), staff tied for first.",
+       "zh": "四家最便宜，性价比 8.6 最高，服务 9.3 并列第一。"
+      },
+      "cons": {
+       "en": "Lowest Google score (4.0). Quiet hillside neighbourhood that is far from everything — an hour to the airport and the beach.",
+       "zh": "Google 4.0 最低；半山住宅区安静但离哪儿都不近，去机场和海滩都要 1 小时。"
+      }
+     }
+    }
+   ],
+   "notes": [
+    {
+     "tone": "warn",
+     "title": {
+      "en": "The fireworks exit is the hardest trip of the week",
+      "zh": "9/27 烟花散场是全程最大的交通压力"
+     },
+     "body": [
+      {
+       "en": "This year's Piromusical moved to <b>Bogatell beach</b>. Hundreds of thousands leave at once, and the nearest L4 station is a 17-minute walk.",
+       "zh": "Piromusical 今年移到 <b>Bogatell 海滩</b>，几十万人同时散场，海滩离最近的 L4 站也要走 17 分钟。"
+      },
+      {
+       "en": "The L4 station literally called “Bogatell” is the <b>farthest</b> from the sand (1.7 km). Don't trust the name.",
+       "zh": "L4 那个叫「Bogatell」的站离沙滩反而最远（1.7 km）。住得越远，这一晚越难受。"
+      }
+     ]
+    },
+    {
+     "tone": "warn",
+     "title": {
+      "en": "Cala sa Conca is not an evening trip",
+      "zh": "Cala sa Conca 不是「傍晚回来」的距离"
+     },
+     "body": [
+      {
+       "en": "It is 95 km away in S'Agaró: a little over <b>2 hours each way</b> by public transport. Not on arrival day after a long-haul flight.",
+       "zh": "在 95 公里外的 S'Agaró，公共交通单程 <b>2 小时出头</b>。落地当天叠在长途飞行上不现实。"
+      }
+     ]
+    },
+    {
+     "tone": "",
+     "title": {
+      "en": "L9S and L95 are not the same thing",
+      "zh": "L9S 和 L95 完全不是一回事"
+     },
+     "chips": [
+      "L9S",
+      "L95",
+      "H16",
+      "V23"
+     ],
+     "body": [
+      {
+       "en": "<b>L + one digit</b> is metro. <b>L + two digits</b> (70+) is a suburban bus. H buses run parallel to the coast, V buses run mountain-to-sea.",
+       "zh": "L 后跟<b>一位数</b>是地铁，跟<b>两位数</b>（70 以上）是都会区公交车。H = 横向公交，V = 纵向公交。"
+      }
+     ]
+    },
+    {
+     "tone": "good",
+     "title": {
+      "en": "The airport metro needs its own ticket",
+      "zh": "机场地铁要单独买票"
+     },
+     "body": [
+      {
+       "en": "L9 Sud to the airport doesn't accept T-casual — buy the airport ticket (~€6). L'Hospitalet is zone 1, same fare as the centre.",
+       "zh": "L9 Sud 到机场不能用 T-casual，需要机场专用票（约 €6）。L'Hospitalet 属于 1 区，和市中心同价。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bud",
+   "name": {
+    "en": "Budapest",
+    "zh": "布达佩斯"
+   },
+   "dates": {
+    "en": "30 SEP–2 OCT",
+    "zh": "9.30–10.2"
+   },
+   "eyebrow": {
+    "en": "Budapest · 30 Sep – 2 Oct 2026",
+    "zh": "Budapest · 30 set – 2 okt 2026"
+   },
+   "title": {
+    "en": "Where to stay in Budapest",
+    "zh": "布达佩斯住哪儿"
+   },
+   "lede": {
+    "en": "Leaving by train to Vienna, not by plane — so Keleti station weighs more than the airport.",
+    "zh": "离开是坐火车去维也纳，不是飞机——Keleti 火车站的权重比机场高。"
+   },
+   "nights": 2,
+   "days": [
+    [
+     {
+      "en": "Wed 30",
+      "zh": "9.30 三"
+     },
+     {
+      "en": "Arrive · Chain Bridge",
+      "zh": "抵达 · 链子桥夜景"
+     }
+    ],
+    [
+     {
+      "en": "Thu 1",
+      "zh": "10.1 四"
+     },
+     {
+      "en": "Castle Hill + cruise",
+      "zh": "城堡山 + 夜游"
+     }
+    ],
+    [
+     {
+      "en": "Fri 2",
+      "zh": "10.2 五"
+     },
+     {
+      "en": "Parliament · train out",
+      "zh": "国会 + 市场 · 火车走"
+     }
+    ]
+   ],
+   "mapRadiusKm": 6,
+   "destinations": [
+    {
+     "id": "airport",
+     "name": {
+      "en": "Airport BUD",
+      "zh": "机场 BUD"
+     },
+     "short": {
+      "en": "Airport",
+      "zh": "机场"
+     },
+     "sub": "FERENC LISZT T2",
+     "when": {
+      "en": "arrive Wed",
+      "zh": "9/30 抵达"
+     },
+     "weight": 1.2,
+     "lat": 47.4369,
+     "lng": 19.2556,
+     "query": "Budapest Ferenc Liszt International Airport"
+    },
+    {
+     "id": "castlehill",
+     "name": {
+      "en": "Castle Hill (Fisherman's Bastion)",
+      "zh": "城堡山（渔人堡）"
+     },
+     "short": {
+      "en": "Castle Hill",
+      "zh": "城堡山"
+     },
+     "sub": "HALÁSZBÁSTYA",
+     "when": {
+      "en": "Thu morning",
+      "zh": "10/1 上午"
+     },
+     "weight": 1.2,
+     "lat": 47.5025,
+     "lng": 19.0347,
+     "query": "Halászbástya Budapest"
+    },
+    {
+     "id": "basilica",
+     "name": {
+      "en": "St Stephen's Basilica",
+      "zh": "圣伊什特万圣殿"
+     },
+     "short": {
+      "en": "Basilica",
+      "zh": "圣殿"
+     },
+     "sub": "SZENT ISTVÁN",
+     "when": {
+      "en": "Thu afternoon",
+      "zh": "10/1 下午"
+     },
+     "weight": 1,
+     "lat": 47.5008,
+     "lng": 19.054,
+     "query": "Szent István-bazilika Budapest"
+    },
+    {
+     "id": "heroes",
+     "name": {
+      "en": "Heroes' Square",
+      "zh": "英雄广场"
+     },
+     "sub": "HŐSÖK TERE",
+     "when": {
+      "en": "Thu afternoon",
+      "zh": "10/1 下午"
+     },
+     "weight": 0.8,
+     "lat": 47.515,
+     "lng": 19.0778,
+     "query": "Hősök tere Budapest"
+    },
+    {
+     "id": "pier",
+     "name": {
+      "en": "Cruise pier",
+      "zh": "夜游码头"
+     },
+     "sub": "VIGADÓ TÉR",
+     "when": {
+      "en": "Thu night · Danube cruise",
+      "zh": "10/1 晚 · 多瑙河夜游"
+     },
+     "weight": 1.4,
+     "lat": 47.4954,
+     "lng": 19.0487,
+     "query": "Vigadó téri hajóállomás Budapest"
+    },
+    {
+     "id": "parliament",
+     "name": {
+      "en": "Parliament",
+      "zh": "国会大厦"
+     },
+     "sub": "ORSZÁGHÁZ",
+     "when": {
+      "en": "Fri 10:00 tour",
+      "zh": "10/2 上午 · 10:00 场"
+     },
+     "weight": 1.3,
+     "lat": 47.5072,
+     "lng": 19.0455,
+     "query": "Hungarian Parliament Building Budapest"
+    },
+    {
+     "id": "market",
+     "name": {
+      "en": "Great Market Hall",
+      "zh": "中央市场"
+     },
+     "short": "Market Hall",
+     "sub": "NAGY VÁSÁRCSARNOK",
+     "when": {
+      "en": "Fri morning",
+      "zh": "10/2 上午"
+     },
+     "weight": 1,
+     "lat": 47.4874,
+     "lng": 19.0587,
+     "query": "Great Market Hall Budapest"
+    },
+    {
+     "id": "keleti",
+     "name": {
+      "en": "Keleti station",
+      "zh": "Keleti 火车站"
+     },
+     "short": "Keleti",
+     "sub": {
+      "en": "TRAIN TO VIENNA",
+      "zh": "去维也纳"
+     },
+     "when": {
+      "en": "Fri midday",
+      "zh": "10/2 中午"
+     },
+     "weight": 1.4,
+     "lat": 47.5003,
+     "lng": 19.0839,
+     "query": "Budapest-Keleti railway station"
+    },
+    {
+     "id": "chain",
+     "name": {
+      "en": "Chain Bridge",
+      "zh": "链子桥"
+     },
+     "sub": "SZÉCHENYI LÁNCHÍD",
+     "when": {
+      "en": "Wed night",
+      "zh": "9/30 晚"
+     },
+     "weight": 0.6,
+     "lat": 47.4989,
+     "lng": 19.0435,
+     "query": "Széchenyi lánchíd Budapest"
+    }
+   ],
+   "legs": {
+    "airport": 1,
+    "chain": 2,
+    "castlehill": 1,
+    "basilica": 1,
+    "heroes": 1,
+    "pier": 2,
+    "parliament": 1,
+    "market": 1,
+    "keleti": 1
+   },
+   "events": [
+    {
+     "dest": "castlehill",
+     "type": "arrive",
+     "at": "09:00",
+     "buffer": 15,
+     "label": {
+      "en": "Thu: leave for Castle Hill",
+      "zh": "10/1 出门上城堡山"
+     },
+     "why": {
+      "en": "{min} min + 15 min funicular queue",
+      "zh": "路上 {min} 分 + 15 分缆车排队"
+     }
+    },
+    {
+     "dest": "pier",
+     "type": "arrive",
+     "at": "20:00",
+     "buffer": 25,
+     "label": {
+      "en": "Thu: leave for the night cruise",
+      "zh": "10/1 出门去夜游码头"
+     },
+     "why": {
+      "en": "boards 20:00 · {min} min + check-in",
+      "zh": "20:00 开船 · 路上 {min} 分 + 登船"
+     }
+    },
+    {
+     "dest": "parliament",
+     "type": "arrive",
+     "at": "10:00",
+     "buffer": 25,
+     "alertOver": 30,
+     "label": {
+      "en": "Fri: leave for the 10:00 Parliament tour",
+      "zh": "10/2 赶国会 10:00 英语场"
+     },
+     "why": {
+      "en": "{min} min + 25 min tickets & security",
+      "zh": "路上 {min} 分 + 25 分取票安检"
+     }
+    },
+    {
+     "dest": "keleti",
+     "type": "arrive",
+     "at": "13:00",
+     "buffer": 30,
+     "alertOver": 25,
+     "label": {
+      "en": "Fri: leave for the train to Vienna",
+      "zh": "10/2 出门赶去维也纳的火车"
+     },
+     "why": {
+      "en": "13:00 departure · {min} min + luggage buffer",
+      "zh": "假设 13:00 发车 · 路上 {min} 分 + 拖行李缓冲"
+     }
+    }
+   ],
+   "lineColors": {
+    "2": "#F0A500",
+    "15": "#009EE0",
+    "16": "#009EE0",
+    "19": "#F0A500",
+    "23": "#009EE0",
+    "41": "#F0A500",
+    "47": "#F0A500",
+    "49": "#F0A500",
+    "78": "#B3241C",
+    "105": "#009EE0",
+    "972": "#1B2A4A",
+    "M1": "#FFD800",
+    "M2": "#E41F18",
+    "M3": "#005CA9",
+    "M4": "#2CA24C",
+    "100E": "#12395F",
+    "200E": "#12395F",
+    "H5": "#008C45"
+   },
+   "hotels": [
+    {
+     "id": "bud-hampton",
+     "name": "Hampton by Hilton Budapest City Centre",
+     "short": {
+      "en": "Hampton Centre",
+      "zh": "Hampton 市中心"
+     },
+     "address": "Dessewffy u. 7-11, 1066 Budapest",
+     "area": {
+      "en": "North of the Basilica",
+      "zh": "圣殿北侧"
+     },
+     "station": {
+      "en": "Oktogon (M1) · Nyugati (M3), 5 min walk",
+      "zh": "Oktogon（M1）· Nyugati（M3）步行约 5 分"
+     },
+     "lines": [
+      "M1",
+      "M3"
+     ],
+     "lat": 47.50432,
+     "lng": 19.05586,
+     "price": 111,
+     "priceBasis": "night",
+     "transit": {
+      "airport": {
+       "min": 52,
+       "lines": [
+        "972",
+        "100E"
+       ],
+       "note": {
+        "en": "972 → 100E airport express",
+        "zh": "972 → 100E 机场快线"
+       }
+      },
+      "castlehill": {
+       "min": 19,
+       "lines": [
+        "16"
+       ],
+       "note": {
+        "en": "bus 16 straight up",
+        "zh": "16 路直达城堡区"
+       }
+      },
+      "basilica": {
+       "min": 8,
+       "lines": [],
+       "note": {
+        "en": "600 m on foot",
+        "zh": "走路 600 米"
+       }
+      },
+      "heroes": {
+       "min": 16,
+       "lines": [
+        "M1"
+       ],
+       "note": {
+        "en": "M1 direct",
+        "zh": "M1 直达"
+       }
+      },
+      "pier": {
+       "min": 14,
+       "lines": [
+        "M1"
+       ],
+       "note": "M1 → Vörösmarty tér"
+      },
+      "parliament": {
+       "min": 11,
+       "lines": [
+        "78"
+       ],
+       "note": {
+        "en": "trolleybus 78; or a 15 min walk",
+        "zh": "78 路；走路 15 分也行"
+       }
+      },
+      "market": {
+       "min": 17,
+       "lines": [
+        "M3"
+       ],
+       "note": "M3"
+      },
+      "keleti": {
+       "min": 19,
+       "lines": [
+        "78"
+       ],
+       "note": {
+        "en": "trolleybus 78 direct",
+        "zh": "78 路直达"
+       }
+      },
+      "chain": {
+       "min": 19,
+       "lines": [
+        "105"
+       ],
+       "note": {
+        "en": "bus 105; or 1.4 km on foot",
+        "zh": "105 路；走路 1.4 km"
+       }
+      }
+     },
+     "reviews": {
+      "checked": {
+       "en": "Aug 2026",
+       "zh": "2026-08"
+      },
+      "sources": [
+       {
+        "name": "Booking",
+        "score": 9.1,
+        "scale": 10,
+        "count": "6,381"
+       },
+       {
+        "name": "Google",
+        "score": 4.6,
+        "scale": 5,
+        "count": "1,069"
+       }
+      ],
+      "sub": {
+       "Location": 9.6,
+       "Staff": 9.3,
+       "Clean": 9.3,
+       "Comfort": 9.2,
+       "Facilities": 9.1,
+       "Value": 8.9
+      },
+      "pros": {
+       "en": "Best location score (9.6), cheapest, and best reviewed — the Basilica is an 8-minute walk.",
+       "zh": "位置 9.6 三家最高，最便宜还口碑最好；圣殿走路 8 分钟。"
+      },
+      "cons": {
+       "en": "The airport needs a change; almost an hour each way.",
+       "zh": "去机场要换乘，单程近 1 小时。"
+      }
+     }
+    },
+    {
+     "id": "bud-mercure",
+     "name": "Mercure Budapest Korona",
+     "short": "Mercure Korona",
+     "address": "Kecskeméti u. 14, 1053 Budapest",
+     "area": "Kálvin tér",
+     "station": {
+      "en": "Kálvin tér (M3 + M4), 2 min walk",
+      "zh": "Kálvin tér（M3 + M4）步行约 2 分"
+     },
+     "lines": [
+      "M3",
+      "M4"
+     ],
+     "lat": 47.49021,
+     "lng": 19.06113,
+     "price": 114,
+     "priceBasis": "night",
+     "transit": {
+      "airport": {
+       "min": 41,
+       "lines": [
+        "100E"
+       ],
+       "note": {
+        "en": "100E stops at Kálvin tér, direct",
+        "zh": "100E 在 Kálvin tér 停，直达"
+       }
+      },
+      "castlehill": {
+       "min": 20,
+       "lines": [
+        "49",
+        "16"
+       ],
+       "note": {
+        "en": "tram 49 → bus 16",
+        "zh": "49 路 → 16 路"
+       }
+      },
+      "basilica": {
+       "min": 13,
+       "lines": [
+        "15"
+       ],
+       "note": {
+        "en": "bus 15; or M3",
+        "zh": "15 路；M3 也行"
+       }
+      },
+      "heroes": {
+       "min": 24,
+       "lines": [
+        "49",
+        "M1"
+       ],
+       "note": {
+        "en": "tram 49 → M1",
+        "zh": "49 → M1"
+       }
+      },
+      "pier": {
+       "min": 11,
+       "lines": [
+        "23"
+       ],
+       "note": {
+        "en": "bus 23, or tram 47/49",
+        "zh": "23 路或 47/49"
+       }
+      },
+      "parliament": {
+       "min": 15,
+       "lines": [
+        "49",
+        "M2"
+       ],
+       "note": {
+        "en": "tram 49 → M2",
+        "zh": "49 → M2"
+       }
+      },
+      "market": {
+       "min": 6,
+       "lines": [],
+       "note": {
+        "en": "450 m on foot",
+        "zh": "走路 450 米"
+       }
+      },
+      "keleti": {
+       "min": 9,
+       "lines": [
+        "M4"
+       ],
+       "note": {
+        "en": "M4 direct",
+        "zh": "M4 直达"
+       }
+      },
+      "chain": {
+       "min": 17,
+       "lines": [
+        "15"
+       ],
+       "note": {
+        "en": "bus 15, or tram 2",
+        "zh": "15 路或 2 路电车"
+       }
+      }
+     },
+     "reviews": {
+      "checked": {
+       "en": "Aug 2026",
+       "zh": "2026-08"
+      },
+      "sources": [
+       {
+        "name": "Booking",
+        "score": 8.8,
+        "scale": 10,
+        "count": "1,245"
+       },
+       {
+        "name": "Google",
+        "score": 4.2,
+        "scale": 5,
+        "count": "4,795"
+       }
+      ],
+      "sub": {
+       "Location": 9.5,
+       "Staff": 9.1,
+       "Clean": 9,
+       "Comfort": 9,
+       "Facilities": 8.8,
+       "Value": 8.6
+      },
+      "pros": {
+       "en": "9 min to Keleti station and the airport bus stops outside — the smoothest fit for a leave-by-train itinerary.",
+       "zh": "去 Keleti 火车站 9 分钟、机场 100E 门口直达——对这次「火车走」的行程最顺。"
+      },
+      "cons": {
+       "en": "Google 4.2, the lowest of the three.",
+       "zh": "Google 4.2，是三家里最低的。"
+      }
+     }
+    },
+    {
+     "id": "bud-novotel",
+     "name": "Novotel Budapest Danube",
+     "short": "Novotel Danube",
+     "address": "Bem rkp. 33-34, 1027 Budapest",
+     "area": {
+      "en": "Buda riverside, facing Parliament",
+      "zh": "布达河岸 · 正对国会"
+     },
+     "station": {
+      "en": "Batthyány tér (M2 + H5), 8 min walk",
+      "zh": "Batthyány tér（M2 + H5）步行约 8 分"
+     },
+     "lines": [
+      "M2",
+      "H5"
+     ],
+     "lat": 47.50842,
+     "lng": 19.03898,
+     "price": 179,
+     "priceBasis": "night",
+     "transit": {
+      "airport": {
+       "min": 60,
+       "lines": [
+        "M2",
+        "100E"
+       ],
+       "note": {
+        "en": "M2 → Deák tér, then 100E",
+        "zh": "M2 → Deák tér 换 100E"
+       }
+      },
+      "castlehill": {
+       "min": 13,
+       "lines": [
+        "19"
+       ],
+       "note": {
+        "en": "tram 19/41",
+        "zh": "19/41 电车"
+       }
+      },
+      "basilica": {
+       "min": 19,
+       "lines": [
+        "M2"
+       ],
+       "note": {
+        "en": "M2 across the river",
+        "zh": "M2 过河"
+       }
+      },
+      "heroes": {
+       "min": 29,
+       "lines": [
+        "M2",
+        "M1"
+       ],
+       "note": "M2 → M1"
+      },
+      "pier": {
+       "min": 20,
+       "lines": [
+        "M2"
+       ],
+       "note": "M2 → Vörösmarty tér"
+      },
+      "parliament": {
+       "min": 11,
+       "lines": [
+        "M2"
+       ],
+       "note": {
+        "en": "M2, one stop",
+        "zh": "M2 一站"
+       }
+      },
+      "market": {
+       "min": 21,
+       "lines": [
+        "19"
+       ],
+       "note": {
+        "en": "tram 19/41 along the river",
+        "zh": "19/41 电车沿河"
+       }
+      },
+      "keleti": {
+       "min": 17,
+       "lines": [
+        "M2"
+       ],
+       "note": {
+        "en": "M2 direct",
+        "zh": "M2 直达"
+       }
+      },
+      "chain": {
+       "min": 11,
+       "lines": [
+        "19"
+       ],
+       "note": {
+        "en": "tram 19/41",
+        "zh": "19/41 电车"
+       }
+      }
+     },
+     "reviews": {
+      "checked": {
+       "en": "Aug 2026",
+       "zh": "2026-08"
+      },
+      "sources": [
+       {
+        "name": "Booking",
+        "score": 8.6,
+        "scale": 10,
+        "count": "2,245"
+       },
+       {
+        "name": "Google",
+        "score": 4.3,
+        "scale": 5,
+        "count": "3,444"
+       }
+      ],
+      "sub": {
+       "Location": 9.4,
+       "Staff": 8.8,
+       "Clean": 8.8,
+       "Comfort": 8.8,
+       "Facilities": 8.5,
+       "Value": 8.3
+      },
+      "pros": {
+       "en": "River-view rooms look straight at Parliament.",
+       "zh": "河景房正对国会大厦。"
+      },
+      "cons": {
+       "en": "60% more expensive and the slowest of the three for this itinerary.",
+       "zh": "贵了六成，交通却是三家里最差的一家。"
+      }
+     }
+    }
+   ],
+   "notes": [
+    {
+     "tone": "warn",
+     "title": {
+      "en": "Book Parliament now — only the 10:00 slot fits",
+      "zh": "国会大厦：现在就得订，只有 10:00 场来得及"
+     },
+     "body": [
+      {
+       "en": "Guided tours only; English slots sell out <b>2–4 weeks ahead</b> in season. With a midday train, <b>only 10:00 works</b>.",
+       "zh": "只能跟导览团，英语场旺季常提前 <b>2–4 周售罄</b>。10/2 中午要赶火车，<b>只有 10:00 场排得开</b>。"
+      }
+     ]
+    },
+    {
+     "tone": "",
+     "title": {
+      "en": "The 100E airport bus has its own ticket",
+      "zh": "机场 100E 要单独买票"
+     },
+     "chips": [
+      "100E",
+      "200E",
+      "M3"
+     ],
+     "body": [
+      {
+       "en": "~40 min to Deák tér on a <b>2,500 Ft</b> special ticket. Cheaper: 200E then M3, 15–20 min slower.",
+       "zh": "约 40 分钟到 Deák tér，<b>2,500 Ft</b> 专用票。省钱替代：200E 换 M3，多 15–20 分钟。"
+      }
+     ]
+    },
+    {
+     "tone": "good",
+     "title": {
+      "en": "Skip the funicular",
+      "zh": "上城堡山不一定坐缆车"
+     },
+     "chips": [
+      "16"
+     ],
+     "body": [
+      {
+       "en": "The funicular is ~4,500 Ft for a one-minute ride. <b>Bus 16</b> from Deák tér drives into the castle district on a normal ticket.",
+       "zh": "缆车单程约 4,500 Ft、只坐 1 分钟。<b>16 路</b>从 Deák tér 直接开进城堡区，用普通车票。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vie",
+   "name": {
+    "en": "Vienna",
+    "zh": "维也纳"
+   },
+   "dates": {
+    "en": "2–5 OCT",
+    "zh": "10.2–10.5"
+   },
+   "eyebrow": {
+    "en": "Wien · 2–5 Oct 2026",
+    "zh": "Wien · 2–5 Okt 2026"
+   },
+   "title": {
+    "en": "Where to stay in Vienna",
+    "zh": "维也纳住哪儿"
+   },
+   "lede": {
+    "en": "Arriving by train at the Hauptbahnhof, leaving from the airport three days later.",
+    "zh": "10/2 坐火车从布达佩斯到中央车站，10/5 从机场离开。"
+   },
+   "nights": 3,
+   "days": [
+    [
+     {
+      "en": "Fri 2",
+      "zh": "10.2 五"
+     },
+     {
+      "en": "Arrive by train",
+      "zh": "火车抵达"
+     }
+    ],
+    [
+     {
+      "en": "Sat 3",
+      "zh": "10.3 六"
+     },
+     {
+      "en": "Schönbrunn + opera",
+      "zh": "美泉宫 + 歌剧"
+     }
+    ],
+    [
+     {
+      "en": "Sun 4",
+      "zh": "10.4 日"
+     },
+     {
+      "en": "Belvedere",
+      "zh": "美景宫"
+     }
+    ],
+    [
+     {
+      "en": "Mon 5",
+      "zh": "10.5 一"
+     },
+     {
+      "en": "Fly out",
+      "zh": "离开"
+     }
+    ]
+   ],
+   "mapRadiusKm": 7,
+   "destinations": [
+    {
+     "id": "hbf",
+     "name": {
+      "en": "Hauptbahnhof",
+      "zh": "维也纳中央车站"
+     },
+     "short": {
+      "en": "Hbf",
+      "zh": "中央车站"
+     },
+     "sub": "WIEN HBF",
+     "when": {
+      "en": "arrive Fri",
+      "zh": "10/2 火车抵达"
+     },
+     "weight": 1.2,
+     "lat": 48.1854,
+     "lng": 16.3765,
+     "query": "Wien Hauptbahnhof"
+    },
+    {
+     "id": "stephans",
+     "name": {
+      "en": "St Stephen's Cathedral",
+      "zh": "圣斯蒂芬大教堂"
+     },
+     "short": {
+      "en": "Stephansdom",
+      "zh": "大教堂"
+     },
+     "sub": {
+      "en": "OLD TOWN",
+      "zh": "STEPHANSDOM"
+     },
+     "when": {
+      "en": "Fri evening",
+      "zh": "10/2 晚"
+     },
+     "weight": 1.2,
+     "lat": 48.2085,
+     "lng": 16.3735,
+     "query": "Stephansdom Wien"
+    },
+    {
+     "id": "schonbrunn",
+     "name": {
+      "en": "Schönbrunn Palace",
+      "zh": "美泉宫"
+     },
+     "short": "Schönbrunn",
+     "sub": {
+      "en": "SCHLOSS",
+      "zh": "SCHÖNBRUNN"
+     },
+     "when": {
+      "en": "Sat morning",
+      "zh": "10/3 上午"
+     },
+     "weight": 1.2,
+     "lat": 48.1845,
+     "lng": 16.3122,
+     "query": "Schloss Schönbrunn Wien"
+    },
+    {
+     "id": "ring",
+     "name": {
+      "en": "Ringstraße museums & opera",
+      "zh": "环城文化区（博物馆·歌剧院）"
+     },
+     "short": {
+      "en": "Museums + opera",
+      "zh": "环城文化区"
+     },
+     "sub": "MQ · KHM · STAATSOPER",
+     "when": {
+      "en": "Sat afternoon + night",
+      "zh": "10/3 下午 + 晚"
+     },
+     "weight": 1.4,
+     "lat": 48.2038,
+     "lng": 16.3614,
+     "query": "Kunsthistorisches Museum Wien"
+    },
+    {
+     "id": "belvedere",
+     "name": {
+      "en": "Belvedere",
+      "zh": "美景宫"
+     },
+     "sub": {
+      "en": "KLIMT'S THE KISS",
+      "zh": "《吻》"
+     },
+     "when": {
+      "en": "Sun morning",
+      "zh": "10/4 上午"
+     },
+     "weight": 1,
+     "lat": 48.1915,
+     "lng": 16.3809,
+     "query": "Schloss Belvedere Wien"
+    },
+    {
+     "id": "naschmarkt",
+     "name": "Naschmarkt",
+     "sub": {
+      "en": "CLOSED SUNDAYS",
+      "zh": "周日不开市"
+     },
+     "when": {
+      "en": "Sun afternoon",
+      "zh": "10/4 下午"
+     },
+     "weight": 0.8,
+     "lat": 48.1985,
+     "lng": 16.3629,
+     "query": "Naschmarkt Wien"
+    },
+    {
+     "id": "airport",
+     "name": {
+      "en": "Airport VIE",
+      "zh": "机场 VIE"
+     },
+     "short": {
+      "en": "Airport",
+      "zh": "机场"
+     },
+     "sub": "18 KM",
+     "when": {
+      "en": "leave Mon",
+      "zh": "10/5 离开"
+     },
+     "weight": 1.3,
+     "lat": 48.1103,
+     "lng": 16.5697,
+     "query": "Vienna International Airport"
+    }
+   ],
+   "legs": {
+    "hbf": 1,
+    "stephans": 2,
+    "schonbrunn": 1,
+    "ring": 2,
+    "belvedere": 1,
+    "naschmarkt": 1,
+    "airport": 1
+   },
+   "events": [
+    {
+     "dest": "schonbrunn",
+     "type": "arrive",
+     "at": "09:00",
+     "buffer": 15,
+     "label": {
+      "en": "Sat: leave for Schönbrunn",
+      "zh": "10/3 出门去美泉宫"
+     },
+     "why": {
+      "en": "{min} min + 15 min tickets & security",
+      "zh": "路上 {min} 分 + 15 分取票安检"
+     }
+    },
+    {
+     "dest": "ring",
+     "type": "arrive",
+     "at": "18:10",
+     "buffer": 0,
+     "alertOver": 25,
+     "label": {
+      "en": "Sat: queue for opera standing tickets",
+      "zh": "10/3 去歌剧院排立席"
+     },
+     "why": {
+      "en": "19:30 curtain, standing sales open 80 min before · {min} min",
+      "zh": "19:30 开演，立席提前 80 分钟开卖 · 路上 {min} 分"
+     }
+    },
+    {
+     "dest": "ring",
+     "type": "return",
+     "at": "22:30",
+     "buffer": 10,
+     "label": {
+      "en": "Back at the hotel after the opera",
+      "zh": "散场回到酒店"
+     },
+     "why": {
+      "en": "ends ~22:30 · {min} min",
+      "zh": "22:30 散场 · 路上 {min} 分"
+     }
+    },
+    {
+     "dest": "airport",
+     "type": "arrive",
+     "at": "11:00",
+     "buffer": 120,
+     "label": {
+      "en": "Mon: leave for the airport",
+      "zh": "10/5 出门去机场"
+     },
+     "why": {
+      "en": "11:00 flight · {min} min + 2 h",
+      "zh": "假设 11:00 起飞 · 路上 {min} 分 + 2 小时"
+     }
+    }
+   ],
+   "lineColors": {
+    "1": "#B01B2E",
+    "71": "#B01B2E",
+    "U1": "#E20A16",
+    "U2": "#9B5BA5",
+    "U3": "#F07E20",
+    "U4": "#009C48",
+    "U6": "#96622D",
+    "D": "#B01B2E",
+    "1A": "#1D4F91",
+    "RJ": "#E2001A",
+    "S7": "#0075BF",
+    "S1": "#0075BF",
+    "CAT": "#76B72A"
+   },
+   "hotels": [
+    {
+     "id": "vie-ibis",
+     "name": "ibis Wien Hauptbahnhof",
+     "short": "ibis Hbf",
+     "address": "Canettistraße 8, 1100 Wien",
+     "area": {
+      "en": "Next to the main station",
+      "zh": "中央车站旁"
+     },
+     "station": {
+      "en": "Wien Hbf (U1 + S-Bahn + tram D), 150 m",
+      "zh": "Wien Hbf（U1 + S-Bahn + 电车 D）步行 150 米"
+     },
+     "lines": [
+      "U1",
+      "S1",
+      "D"
+     ],
+     "lat": 48.1857,
+     "lng": 16.37867,
+     "price": 110,
+     "priceBasis": "night",
+     "transit": {
+      "hbf": {
+       "min": 2,
+       "lines": [],
+       "note": {
+        "en": "150 m on foot",
+        "zh": "走路 150 米"
+       }
+      },
+      "stephans": {
+       "min": 14,
+       "lines": [
+        "U1"
+       ],
+       "note": {
+        "en": "U1 direct",
+        "zh": "U1 直达"
+       }
+      },
+      "schonbrunn": {
+       "min": 36,
+       "lines": [
+        "U1",
+        "U4"
+       ],
+       "note": {
+        "en": "U1 → Karlsplatz, change to U4",
+        "zh": "U1 → Karlsplatz 换 U4"
+       }
+      },
+      "ring": {
+       "min": 24,
+       "lines": [
+        "D"
+       ],
+       "note": {
+        "en": "tram D direct",
+        "zh": "D 路电车直达"
+       }
+      },
+      "belvedere": {
+       "min": 11,
+       "lines": [
+        "D"
+       ],
+       "note": {
+        "en": "tram D, 6 min; or a 12 min walk",
+        "zh": "D 路 6 分钟；走路 12 分"
+       }
+      },
+      "naschmarkt": {
+       "min": 23,
+       "lines": [
+        "U1"
+       ],
+       "note": "U1 → Karlsplatz"
+      },
+      "airport": {
+       "min": 17,
+       "lines": [
+        "RJ"
+       ],
+       "note": {
+        "en": "Railjet, 14 min to VIE",
+        "zh": "Railjet 14 分钟直达 VIE"
+       }
+      }
+     },
+     "reviews": {
+      "checked": {
+       "en": "Aug 2026",
+       "zh": "2026-08"
+      },
+      "sources": [
+       {
+        "name": "Booking",
+        "score": 8.6,
+        "scale": 10,
+        "count": "11,371"
+       },
+       {
+        "name": "Google",
+        "score": 4.4,
+        "scale": 5,
+        "count": "3,711"
+       }
+      ],
+      "sub": {
+       "Location": 9.5,
+       "Staff": 9.1,
+       "Clean": 8.9,
+       "Comfort": 8.8,
+       "Facilities": 8.5,
+       "Value": 8.5
+      },
+      "pros": {
+       "en": "Two minutes from the train you arrive on, 17 from the airport you leave from — almost zero commute on the travel days.",
+       "zh": "火车下车走 2 分钟到，去机场 17 分钟——首尾两天几乎零通勤。"
+      },
+      "cons": {
+       "en": "Facilities 8.5; a standard budget chain.",
+       "zh": "设施 8.5 偏低，是标准经济型连锁。"
+      }
+     }
+    },
+    {
+     "id": "vie-est",
+     "name": "EST Hotel Palais Chotek",
+     "short": "EST Chotek",
+     "address": "Währinger Str. 28, 1090 Wien",
+     "area": "Alsergrund",
+     "station": {
+      "en": "Schottentor (U2 + trams), 8 min walk",
+      "zh": "Schottentor（U2 + 电车）步行约 8 分"
+     },
+     "lines": [
+      "U2",
+      "D",
+      "1"
+     ],
+     "lat": 48.21896,
+     "lng": 16.3583,
+     "price": 237,
+     "priceBasis": "night",
+     "transit": {
+      "hbf": {
+       "min": 29,
+       "lines": [
+        "U2",
+        "U1"
+       ],
+       "note": {
+        "en": "U2 → Karlsplatz, change to U1",
+        "zh": "U2 → Karlsplatz 换 U1"
+       }
+      },
+      "stephans": {
+       "min": 19,
+       "lines": [
+        "1A"
+       ],
+       "note": {
+        "en": "minibus 1A; 24 min on foot",
+        "zh": "1A 小巴；走路 24 分"
+       }
+      },
+      "schonbrunn": {
+       "min": 40,
+       "lines": [
+        "U4"
+       ],
+       "note": {
+        "en": "U4 direct",
+        "zh": "U4 直达"
+       }
+      },
+      "ring": {
+       "min": 19,
+       "lines": [
+        "U2"
+       ],
+       "note": {
+        "en": "U2 direct — the one leg it wins",
+        "zh": "U2 直达 — 它唯一赢的一项"
+       }
+      },
+      "belvedere": {
+       "min": 33,
+       "lines": [
+        "D"
+       ],
+       "note": {
+        "en": "tram D",
+        "zh": "D 路电车"
+       }
+      },
+      "naschmarkt": {
+       "min": 27,
+       "lines": [
+        "U2"
+       ],
+       "note": "U2 → Karlsplatz"
+      },
+      "airport": {
+       "min": 44,
+       "lines": [
+        "1",
+        "CAT"
+       ],
+       "note": {
+        "en": "tram, then airport bus or CAT",
+        "zh": "换乘机场巴士或 CAT"
+       }
+      }
+     },
+     "reviews": {
+      "checked": {
+       "en": "Aug 2026",
+       "zh": "2026-08"
+      },
+      "sources": [
+       {
+        "name": "Booking",
+        "score": 9.4,
+        "scale": 10,
+        "count": "626"
+       },
+       {
+        "name": "Google",
+        "score": 4.8,
+        "scale": 5,
+        "count": "115"
+       }
+      ],
+      "pros": {
+       "en": "A converted palais with outstanding reviews.",
+       "zh": "宫殿改建精品酒店，口碑极高。"
+      },
+      "cons": {
+       "en": "More than twice the price of the ibis, with far fewer reviews; far from both the station and the airport.",
+       "zh": "价格是 ibis 的两倍多，评论数少；离中央车站和机场都远。"
+      }
+     }
+    }
+   ],
+   "notes": [
+    {
+     "tone": "warn",
+     "title": {
+      "en": "Sunday: the Naschmarkt stalls are closed",
+      "zh": "10/4 是周日，Naschmarkt 不开市"
+     },
+     "body": [
+      {
+       "en": "Only the restaurants open on Sundays. Move it to <b>Saturday afternoon</b> if you want the market itself.",
+       "zh": "摊位周日全关，只有餐厅咖啡馆开。想逛的话挪到 <b>10/3 周六下午</b>。"
+      }
+     ]
+    },
+    {
+     "tone": "warn",
+     "title": {
+      "en": "Opera standing tickets mean queueing",
+      "zh": "歌剧院立席要排队"
+     },
+     "body": [
+      {
+       "en": "€13–18, on sale 80 minutes before curtain at a side window on Operngasse. Popular nights: queue 1.5–2 h early.",
+       "zh": "€13–18，开演前 80 分钟才开卖，热门场次提前 1.5–2 小时去排。入口在 Operngasse 侧。"
+      }
+     ]
+    },
+    {
+     "tone": "good",
+     "title": {
+      "en": "Stay at the Hbf and the airport stops mattering",
+      "zh": "住中央车站，机场几乎不用考虑"
+     },
+     "chips": [
+      "RJ",
+      "S7",
+      "CAT"
+     ],
+     "body": [
+      {
+       "en": "Railjet to VIE in ~15 min. S7 is cheapest; CAT is fast but several times the price.",
+       "zh": "Railjet 到 VIE 约 15 分钟；S7 最便宜；CAT 快但贵几倍。"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

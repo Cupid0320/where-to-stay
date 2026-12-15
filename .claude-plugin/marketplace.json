@@ -1,0 +1,13 @@
+{
+  "name": "where-to-stay",
+  "owner": { "name": "Cupid0320" },
+  "plugins": [
+    {
+      "name": "where-to-stay",
+      "source": "./",
+      "description": "Compare hotels by real door-to-door transit time to your itinerary, guest reviews and price.",
+      "version": "1.0.0",
+      "category": "productivity"
+    }
+  ]
+}

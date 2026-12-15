@@ -1,0 +1,10 @@
+{
+  "name": "where-to-stay",
+  "version": "1.0.0",
+  "description": "Compare hotels by real door-to-door transit time to your itinerary, guest reviews and price. Builds an interactive map + ranking report.",
+  "author": { "name": "Cupid0320" },
+  "homepage": "https://github.com/Cupid0320/where-to-stay",
+  "repository": "https://github.com/Cupid0320/where-to-stay",
+  "license": "MIT",
+  "keywords": ["travel", "hotel", "transit", "itinerary", "trip-planning", "map"]
+}

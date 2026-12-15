@@ -1,0 +1,840 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where to stay · Barcelona → Budapest → Vienna</title>
+<meta name="generator" content="where-to-stay (Claude skill)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Karla:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<style>
+:root{
+  --ground:#EEF1F3; --surface:#FFFFFF; --surface-2:#F5F7F9; --surface-3:#E8EDF1;
+  --line:#D5DDE3; --line-soft:#E5EBEF;
+  --ink:#101A22; --ink-2:#4A5A66; --ink-3:#7C8B96;
+  --accent:#0B62A4; --accent-soft:#E2EEF8; --accent-ink:#0B62A4;
+  --good:#1E7A4B; --ok:#96690B; --warn:#B9532B; --bad:#A82A22;
+  --good-bg:#E4F2EA; --ok-bg:#F7EEDA; --warn-bg:#FAE9E1; --bad-bg:#F8E3E1;
+  --gold:#B3781A;
+  --shadow:0 1px 2px rgba(16,26,34,.06), 0 8px 24px -12px rgba(16,26,34,.18);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ground:#0E1418; --surface:#161E24; --surface-2:#1C252C; --surface-3:#243039;
+    --line:#2C3841; --line-soft:#212B33;
+    --ink:#E8EDF1; --ink-2:#A3B1BC; --ink-3:#71818D;
+    --accent:#4BA3E3; --accent-soft:#0F2B3E; --accent-ink:#7CC0F0;
+    --good:#57C48B; --ok:#D8A63A; --warn:#EA8C5F; --bad:#E86F65;
+    --good-bg:#13291F; --ok-bg:#2B2416; --warn-bg:#2E1F17; --bad-bg:#2E1A18;
+    --gold:#E0AE45;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.7);
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);
+  font-family:"Karla","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:"Archivo","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;font-weight:700;letter-spacing:-.01em;margin:0;text-wrap:balance}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+a{color:var(--accent-ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+input[type=number]{-moz-appearance:textfield}
+input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px 64px}
+
+/* header */
+.top{border-bottom:1px solid var(--line);background:var(--surface)}
+.top-in{max-width:1160px;margin:0 auto;padding:26px 20px 22px;display:grid;
+  grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin:0 0 8px}
+h1{font-size:clamp(26px,3.6vw,38px);line-height:1.1}
+.lede{color:var(--ink-2);margin:10px 0 0;max-width:62ch;font-size:14.5px}
+.topright{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.tabs{display:inline-flex;border:1px solid var(--line);border-radius:5px;overflow:hidden;background:var(--surface-2);flex-wrap:wrap}
+.tabs button{font-family:"Archivo",sans-serif;font-weight:600;font-size:13px;border:0;background:transparent;color:var(--ink-3);
+  padding:7px 15px;cursor:pointer;border-right:1px solid var(--line);line-height:1.4;white-space:nowrap}
+.tabs button:last-child{border-right:0}
+.tabs button:hover{color:var(--ink);background:var(--surface-3)}
+.tabs button[aria-selected=true]{background:var(--accent);color:#fff}
+.tabs button em{font-style:normal;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.06em;opacity:.75;display:block}
+.toprow{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;justify-content:flex-end}
+.langsw{display:inline-flex;border:1px solid var(--line);border-radius:5px;overflow:hidden;background:var(--surface-2)}
+.langsw button{font-family:"Archivo",sans-serif;font-weight:600;font-size:12.5px;border:0;background:transparent;color:var(--ink-3);padding:7px 11px;cursor:pointer;line-height:1.4}
+.langsw button+button{border-left:1px solid var(--line)}
+.langsw button:hover{color:var(--ink);background:var(--surface-3)}
+.langsw button[aria-pressed=true]{background:var(--ink);color:var(--surface)}
+.days{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.day{border:1px solid var(--line);border-radius:3px;padding:5px 9px;background:var(--surface-2);min-width:74px}
+.day b{display:block;font-family:"Archivo",sans-serif;font-size:13.5px}
+.day span{display:block;font-size:11px;color:var(--ink-3);font-family:"IBM Plex Mono",monospace}
+
+.sec{margin-top:40px}
+.sec-head{display:flex;align-items:baseline;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:18px;flex-wrap:wrap}
+.sec-head h2{font-size:19px}
+.sec-head p{margin:0;color:var(--ink-3);font-size:13px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:6px;box-shadow:var(--shadow)}
+
+/* ranking */
+.rank{padding:6px 20px 14px}
+.weights{display:flex;gap:22px;flex-wrap:wrap;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line-soft);background:var(--surface-2);border-radius:6px 6px 0 0}
+.weights .wl{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.wt{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2)}
+.wt input{width:110px;accent-color:var(--accent)}
+.wt b{font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:12px;min-width:30px;color:var(--ink)}
+.rrow{display:grid;grid-template-columns:34px minmax(0,1.6fr) 74px repeat(3,minmax(70px,1fr)) 110px;gap:14px;align-items:center;
+  padding:12px 0;border-bottom:1px solid var(--line-soft);cursor:pointer}
+.rrow:last-child{border-bottom:0}
+.rrow:hover .rn b{color:var(--accent-ink)}
+.rrow.head{cursor:default;padding:8px 0 6px;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.rpos{font-family:"Archivo",sans-serif;font-weight:700;font-size:20px;color:var(--ink-3);text-align:center}
+.rrow.first .rpos{color:var(--gold)}
+.rn b{font-family:"Archivo",sans-serif;font-weight:600;font-size:15px;display:block;line-height:1.3}
+.rn span{font-size:11.5px;color:var(--ink-3)}
+.rall{font-family:"Archivo",sans-serif;font-weight:700;font-size:28px;line-height:1;letter-spacing:-.03em;text-align:right;font-variant-numeric:tabular-nums}
+.mini{display:flex;flex-direction:column;gap:4px}
+.mini span{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.mini i{height:5px;border-radius:2px;background:var(--surface-3);display:block;overflow:hidden}
+.mini i u{display:block;height:100%;border-radius:2px;text-decoration:none}
+.rprice{text-align:right;font-family:"Archivo",sans-serif;font-weight:600;font-variant-numeric:tabular-nums}
+.rprice em{display:block;font-style:normal;font-family:"IBM Plex Mono",monospace;font-weight:400;font-size:10.5px;color:var(--ink-3)}
+.badge{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.06em;padding:1px 6px;border-radius:2px;margin-left:6px;vertical-align:2px;text-transform:uppercase}
+.badge.top{background:var(--ok-bg);color:var(--gold)}
+
+/* map */
+.mapgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:start}
+#map{height:520px;border-radius:6px;overflow:hidden;background:var(--surface-2)}
+.leaflet-container{font-family:"Karla",sans-serif}
+.legend{padding:16px 18px}
+.legend h3{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);font-family:"IBM Plex Mono",monospace;font-weight:500;margin-bottom:10px}
+.hpick{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.hpick button{display:flex;justify-content:space-between;gap:10px;text-align:left;font-family:"Archivo",sans-serif;font-weight:600;font-size:13.5px;
+  border:1px solid var(--line);background:var(--surface-2);color:var(--ink-2);border-radius:4px;padding:7px 10px;cursor:pointer}
+.hpick button:hover{border-color:var(--accent)}
+.hpick button[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink)}
+.hpick button span{font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:12px}
+.legend ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:12.5px;color:var(--ink-2)}
+.legend li{display:flex;gap:9px;align-items:flex-start}
+.sw{width:14px;height:14px;flex:none;margin-top:3px}
+.far{margin-top:14px;font-size:12px;color:var(--ink-3)}
+.far b{color:var(--ink-2)}
+.hpin{width:14px;height:14px;background:var(--accent);transform:rotate(45deg);border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.hpin.sel{background:var(--gold);width:18px;height:18px}
+.mlab{font-family:"Archivo",sans-serif;font-size:12px;font-weight:700;white-space:nowrap;color:var(--accent-ink);
+  text-shadow:0 0 3px var(--surface),0 0 3px var(--surface),0 0 3px var(--surface)}
+.mlab.d{color:var(--ink);font-weight:600}
+.mlab.d.opt{color:var(--ink-3);font-weight:500}
+.mpill{display:inline-block;margin-left:5px;padding:0 5px;border-radius:3px;color:#fff;font-size:11px;font-weight:700;text-shadow:none;vertical-align:1px}
+.leaflet-tile-pane{filter:grayscale(.9) contrast(.92) brightness(1.04)}
+@media (prefers-color-scheme: dark){.leaflet-tile-pane{filter:grayscale(1) invert(.92) contrast(.85) brightness(.9)}}
+.leaflet-tooltip.mins{font-family:"Archivo",sans-serif;font-weight:700;font-size:12px;padding:1px 6px;border-radius:3px;border:0;box-shadow:0 1px 3px rgba(0,0,0,.25);color:#fff}
+.leaflet-tooltip.mins:before{display:none}
+.svgfallback{width:100%;height:100%;display:block}
+
+/* hotel card */
+.cards{display:flex;flex-direction:column;gap:22px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;box-shadow:var(--shadow);overflow:hidden}
+.card-top{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:0 22px;padding:18px 20px;border-bottom:1px solid var(--line-soft);align-items:start}
+.card-top h3{font-size:18px;line-height:1.25}
+.addr{color:var(--ink-3);font-size:12.5px;margin:4px 0 0;font-family:"IBM Plex Mono",monospace}
+.station{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--ink-2)}
+.links{margin-top:9px;display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px}
+.links a{text-decoration:none}
+.links a:hover{text-decoration:underline}
+.cell{padding-left:22px;border-left:1px solid var(--line-soft);min-width:140px}
+.mlabel{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:8px;white-space:nowrap}
+.prow{display:flex;align-items:center;gap:5px}
+.tog{font-family:"Archivo",sans-serif;font-size:12px;font-weight:600;border:1px solid var(--line);background:var(--surface-2);color:var(--ink-2);
+  border-radius:3px;padding:3px 7px;cursor:pointer;white-space:nowrap;line-height:1.4}
+.tog:hover{border-color:var(--accent);color:var(--accent-ink);background:var(--accent-soft)}
+.cur{font-family:"Archivo",sans-serif;font-weight:700;font-size:18px;color:var(--ink-3)}
+.pin{width:84px;font-family:"Archivo",sans-serif;font-weight:700;font-size:22px;font-variant-numeric:tabular-nums;background:transparent;border:0;
+  border-bottom:1px dashed var(--line);color:var(--ink);padding:0 2px 1px}
+.pin:hover,.pin:focus{border-bottom-color:var(--accent);outline:none}
+.pderiv{font-size:11.5px;color:var(--ink-3);font-family:"IBM Plex Mono",monospace;margin-top:7px}
+.score{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.score-n{font-family:"Archivo",sans-serif;font-weight:700;font-size:34px;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.score-l{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);text-align:right;line-height:1.5}
+.btn{font-family:"Karla",sans-serif;font-size:12.5px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink-2);border-radius:4px;padding:5px 10px;cursor:pointer}
+.btn:hover{background:var(--surface-3);color:var(--ink)}
+.btn-del{margin-top:8px}
+.btn-del:hover{border-color:var(--bad);color:var(--bad);background:var(--bad-bg)}
+.chip{display:inline-block;font-family:"Archivo",sans-serif;font-weight:700;font-size:10.5px;letter-spacing:.03em;padding:1px 6px;border-radius:3px;color:#fff;line-height:1.5}
+
+.rev{background:var(--surface-2);border-bottom:1px solid var(--line-soft);padding:15px 20px 16px}
+.rev h4,.sched h4{font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin:0 0 11px}
+.srcs{display:flex;gap:22px;flex-wrap:wrap;margin-bottom:13px}
+.src{text-decoration:none;color:inherit}
+.src b{font-family:"Archivo",sans-serif;font-weight:700;font-size:20px;line-height:1.1;font-variant-numeric:tabular-nums;display:block;color:var(--ink)}
+.src em{font-style:normal;font-size:10.5px;color:var(--ink-3);font-family:"IBM Plex Mono",monospace;display:block;margin-top:2px;text-transform:uppercase;letter-spacing:.04em}
+.subs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:7px 18px;margin-bottom:13px}
+.sb{display:grid;grid-template-columns:60px minmax(24px,1fr) 28px;gap:8px;align-items:center;font-size:11.5px}
+.sb span{color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sb i{height:5px;border-radius:2px;background:var(--surface-3);display:block;overflow:hidden}
+.sb i u{display:block;height:100%;border-radius:2px;text-decoration:none}
+.sb b{font-family:"IBM Plex Mono",monospace;font-weight:500;text-align:right;color:var(--ink-2)}
+.rev p{margin:0;font-size:12.5px;line-height:1.6;color:var(--ink-2);display:grid;grid-template-columns:18px minmax(0,1fr);gap:7px}
+.rev p+p{margin-top:6px}
+.rev p s{text-decoration:none;font-family:"Archivo",sans-serif;font-weight:700}
+.rgood s{color:var(--good)} .rbad s{color:var(--warn)}
+
+.routes{padding:4px 20px 14px}
+.nodata{margin:10px 0 4px;padding:10px 14px;border-radius:4px;background:var(--accent-soft);font-size:13px;color:var(--ink-2)}
+.row{display:grid;grid-template-columns:200px 62px minmax(60px,1fr) 56px 220px 30px;gap:13px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line-soft)}
+.row:last-child{border-bottom:0}
+.rname b{font-family:"Archivo",sans-serif;font-weight:600;font-size:14px;display:block;line-height:1.3}
+.rname span{font-size:11px;color:var(--ink-3);font-family:"IBM Plex Mono",monospace}
+.mins{display:flex;align-items:baseline;gap:3px;justify-content:flex-end}
+.mins input{width:46px;text-align:right;font-family:"Archivo",sans-serif;font-weight:700;font-size:19px;font-variant-numeric:tabular-nums;background:transparent;border:0;
+  border-bottom:1px dashed var(--line);color:var(--ink);padding:0 1px 1px}
+.mins input.est{color:var(--ink-3);font-style:italic}
+.mins input:hover,.mins input:focus{border-bottom-color:var(--accent);outline:none}
+.mins u{text-decoration:none;font-size:11px;color:var(--ink-3);font-family:"IBM Plex Mono",monospace}
+.bar{height:8px;border-radius:2px;background:var(--surface-3);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:2px}
+.pill{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.04em;padding:1px 5px;border-radius:2px;white-space:nowrap}
+.via{font-size:12px;color:var(--ink-2);display:flex;gap:5px;align-items:center;flex-wrap:wrap;line-height:1.4}
+.via .chip{font-size:9.5px;padding:1px 5px}
+.todo{color:var(--ink-3);font-style:italic}
+.gm{width:28px;height:28px;display:grid;place-items:center;border:1px solid var(--line);border-radius:4px;color:var(--ink-3);text-decoration:none;justify-self:end}
+.gm:hover{border-color:var(--accent);color:var(--accent-ink);background:var(--accent-soft)}
+
+.sched{background:var(--surface-2);border-top:1px solid var(--line-soft);padding:15px 20px 17px}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.slot{border-left:2px solid var(--accent);padding-left:11px}
+.slot .t{font-family:"Archivo",sans-serif;font-weight:700;font-size:17px;font-variant-numeric:tabular-nums}
+.slot .d{font-size:12px;color:var(--ink-2);line-height:1.45;margin-top:2px}
+.slot .w{font-size:11px;color:var(--ink-3);font-family:"IBM Plex Mono",monospace}
+.slot.alert{border-left-color:var(--warn)}
+.slot.alert .t{color:var(--warn)}
+
+/* compare */
+.cmp{padding:16px 20px 18px}
+.cmpctl{display:flex;gap:22px;flex-wrap:wrap;align-items:center;margin-bottom:10px;font-size:13px;color:var(--ink-2)}
+.cmpctl input{width:70px;text-align:center;font-family:"Archivo",sans-serif;font-weight:700;font-size:15px;background:var(--surface-2);
+  border:1px solid var(--line);border-radius:4px;color:var(--ink);padding:3px 4px}
+.cmpnote{margin:0 0 12px;font-size:12.5px;color:var(--ink-3);line-height:1.6}
+.crw{display:grid;grid-template-columns:200px 74px minmax(70px,1fr) 96px minmax(0,240px);gap:14px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line-soft)}
+.crw:last-child{border-bottom:0}
+.crw .nm{font-family:"Archivo",sans-serif;font-weight:600;font-size:14px;line-height:1.3}
+.crw .hm{font-family:"Archivo",sans-serif;font-weight:700;font-size:19px;font-variant-numeric:tabular-nums;text-align:right}
+.crw .tb{height:8px;border-radius:2px;background:var(--surface-3);overflow:hidden}
+.crw .tb i{display:block;height:100%;border-radius:2px}
+.crw .pz{font-family:"Archivo",sans-serif;font-weight:600;font-size:14px;font-variant-numeric:tabular-nums;text-align:right}
+.crw .pz em{display:block;font-style:normal;font-family:"IBM Plex Mono",monospace;font-weight:400;font-size:10.5px;color:var(--ink-3)}
+.crw .vd{font-size:12px;line-height:1.5;color:var(--ink-2)}
+.crw .vd b{font-family:"Archivo",sans-serif;color:var(--ink)}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.06em;padding:1px 6px;border-radius:2px;margin-bottom:3px}
+
+/* notes */
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.note{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--ink-3);border-radius:5px;padding:14px 16px}
+.note.warn{border-left-color:var(--warn)}
+.note.good{border-left-color:var(--good)}
+.note h4{font-size:14px;margin:0 0 6px}
+.note .cc{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:7px}
+.note p{margin:0;font-size:13px;color:var(--ink-2);line-height:1.55}
+.note p+p{margin-top:6px}
+
+/* forms */
+.form{padding:18px 20px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:13px}
+.f label{display:block;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:5px}
+.f input{width:100%;background:var(--surface-2);border:1px solid var(--line);border-radius:4px;padding:8px 10px;font-family:"Karla",sans-serif;font-size:14px;color:var(--ink)}
+.f input:focus{outline:none;border-color:var(--accent);background:var(--surface)}
+.form-foot{display:flex;gap:12px;align-items:center;margin-top:15px;flex-wrap:wrap}
+.btn-go{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700;font-family:"Archivo",sans-serif;padding:8px 16px;font-size:13.5px}
+.btn-go:hover{background:var(--accent);color:#fff;filter:brightness(1.08)}
+.hint{font-size:12.5px;color:var(--ink-3);margin:0}
+.export{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 18px;box-shadow:var(--shadow)}
+.export summary{cursor:pointer;font-family:"Archivo",sans-serif;font-weight:600;font-size:13.5px;color:var(--accent-ink)}
+.export pre{margin:10px 0;max-height:260px;overflow:auto;background:var(--surface-2);border:1px solid var(--line-soft);border-radius:4px;padding:12px 14px;
+  font-family:"IBM Plex Mono",monospace;font-size:11.5px;line-height:1.6;color:var(--ink-2);white-space:pre}
+.ok{font-size:12px;color:var(--good);margin-left:8px}
+.empty{padding:40px 20px;text-align:center;color:var(--ink-3)}
+.drop{border:2px dashed var(--line);border-radius:8px;padding:48px 20px;text-align:center;color:var(--ink-2);margin-top:40px;background:var(--surface)}
+.drop.on{border-color:var(--accent);background:var(--accent-soft)}
+footer.foot{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:var(--ink-3);font-size:12px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:920px){
+  .top-in{grid-template-columns:1fr;align-items:start}
+  .toprow{justify-content:flex-start}
+  .topright{align-items:flex-start}.days{justify-content:flex-start}
+  .mapgrid{grid-template-columns:1fr}
+  #map{height:420px}
+  .card-top{grid-template-columns:1fr;gap:14px}
+  .cell{padding-left:0;border-left:0;padding-top:14px;border-top:1px solid var(--line-soft)}
+  .score{text-align:left;align-items:flex-start}.score-l{text-align:left}
+  .row{grid-template-columns:minmax(0,1fr) auto auto;gap:6px 10px}
+  .row .bar,.row .via{grid-column:1/-1}.row .rate{grid-column:1/-1}
+  .rrow{grid-template-columns:28px minmax(0,1fr) 60px;gap:6px 10px}
+  .rrow .mini,.rrow .rprice{display:none}
+  .rrow.head{display:none}
+  .crw{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}
+  .crw .tb,.crw .vd{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="top-in">
+  <div>
+    <p class="eyebrow" id="eyebrow"></p>
+    <h1 id="title"></h1>
+    <p class="lede" id="lede"></p>
+  </div>
+  <div class="topright">
+    <div class="toprow"><div class="langsw" id="langsw" role="group" aria-label="Language"></div><div class="tabs" id="tabs" role="tablist"></div></div>
+    <div class="days" id="days"></div>
+  </div>
+</div></div>
+
+<div class="wrap" id="app"></div>
+
+<script id="trip-data" type="application/json">{"id":"europe-2026","title":{"en":"Where to stay · Barcelona → Budapest → Vienna","zh":"住哪儿，路上花多久 · 巴塞罗那 → 布达佩斯 → 维也纳"},"currency":"€","checked":{"en":"Aug 2026","zh":"2026-08"},"sourceNote":{"en":"Transit minutes from Google Maps (weekday afternoon). Reviews from Booking, Google and Tripadvisor. Prices converted from CNY.","zh":"公交耗时取自 Google Maps 工作日午后路线；口碑取自 Booking / Google / Tripadvisor。 价格由人民币折算为欧元。"},"weights":{"transit":50,"reviews":30,"price":20},"cities":[{"id":"bcn","name":{"en":"Barcelona","zh":"巴塞罗那"},"dates":{"en":"26–30 SEP","zh":"9.26–9.30"},"eyebrow":{"en":"Barcelona · 26–30 Sep 2026 · La Mercè festival","zh":"Barcelona · 26–30 set 2026 · La Mercè"},"title":{"en":"Where to stay in Barcelona","zh":"巴塞罗那住哪儿"},"lede":{"en":"Four shortlisted hotels, scored on the trips this itinerary actually makes: the airport twice, a 9am coach to Tossa de Mar, the La Mercè fireworks on Bogatell beach, and a Gaudí day.","zh":"按 9/26–9/30 的实际行程，衡量每家候选酒店到机场、哥特区、Nord 巴士站、烟花海滩和高迪线的公共交通耗时。"},"nights":4,"days":[[{"en":"Sat 26","zh":"9.26 六"},{"en":"Arrive","zh":"抵达"}],[{"en":"Sun 27","zh":"9.27 日"},{"en":"Tossa + fireworks","zh":"Tossa + 烟花"}],[{"en":"Mon 28","zh":"9.28 一"},{"en":"Gaudí day","zh":"高迪主线"}],[{"en":"Tue 29","zh":"9.29 二"},{"en":"Free day","zh":"自由日"}],[{"en":"Wed 30","zh":"9.30 三"},{"en":"Fly to Budapest","zh":"飞布达佩斯"}]],"mapRadiusKm":7,"destinations":[{"id":"airport","name":{"en":"Airport T1","zh":"机场 T1"},"short":{"en":"Airport","zh":"机场"},"sub":"BCN EL PRAT","when":{"en":"arrive 26 · leave 30","zh":"9/26 抵达 · 9/30 离开"},"weight":1.5,"lat":41.2889,"lng":2.0731,"query":"Barcelona El Prat Airport Terminal 1"},{"id":"gothic","name":{"en":"Gothic Quarter","zh":"哥特区"},"short":"Gothic Quarter","sub":"PL. DE SANT JAUME","when":{"en":"Sat evening","zh":"9/26 傍晚"},"weight":1,"lat":41.3825,"lng":2.177,"query":"Plaça de Sant Jaume, Barcelona"},{"id":"nord","name":{"en":"Nord bus station","zh":"Nord 巴士站"},"short":"Nord","sub":"ARC DE TRIOMF","when":{"en":"Sun 9:00 · coach to Tossa","zh":"9/27 早 · 去 Tossa"},"weight":1.2,"lat":41.3945,"lng":2.183,"query":"Estació d'Autobusos Barcelona Nord"},{"id":"bogatell","name":{"en":"Bogatell beach","zh":"Bogatell 海滩"},"short":"Bogatell","sub":{"en":"FIREWORKS SITE","zh":"烟花燃放点"},"when":{"en":"Sun night · Piromusical","zh":"9/27 夜 · Piromusical"},"weight":1.5,"lat":41.393,"lng":2.205,"query":"Platja del Bogatell, Barcelona"},{"id":"guell","name":{"en":"Park Güell","zh":"奎尔公园"},"sub":{"en":"GAUDÍ","zh":"PARK GÜELL"},"when":{"en":"Mon morning","zh":"9/28 上午"},"weight":0.8,"lat":41.4145,"lng":2.1527,"query":"Park Güell, Barcelona"},{"id":"sagrada","name":{"en":"Sagrada Família","zh":"圣家堂"},"sub":{"en":"GAUDÍ","zh":"SAGRADA FAMÍLIA"},"when":{"en":"Mon afternoon","zh":"9/28 下午"},"weight":1,"lat":41.4036,"lng":2.1744,"query":"Sagrada Familia, Barcelona"},{"id":"gracia","name":{"en":"Passeig de Gràcia","zh":"格拉西亚大道"},"short":{"en":"Pg. de Gràcia","zh":"格拉西亚"},"sub":{"en":"CASA BATLLÓ · LA PEDRERA","zh":"巴特罗 + 米拉之家"},"when":{"en":"Mon night","zh":"9/28 晚"},"weight":0.6,"lat":41.3915,"lng":2.165,"query":"Passeig de Gràcia, Barcelona"},{"id":"barceloneta","name":{"en":"Barceloneta beach","zh":"巴塞罗内塔海滩"},"short":"Barceloneta","sub":{"en":"FREE DAY OPTION","zh":"自由日候选"},"when":{"en":"Tue","zh":"9/29"},"weight":0.4,"lat":41.3785,"lng":2.1925,"query":"Platja de la Barceloneta, Barcelona"},{"id":"montjuic","name":{"en":"Montjuïc","zh":"蒙特惠奇山"},"sub":{"en":"MAGIC FOUNTAIN · MIRÓ","zh":"魔法喷泉 / 米罗"},"when":{"en":"Tue option","zh":"9/29 自由日候选"},"weight":0,"lat":41.3712,"lng":2.1517,"query":"Font Màgica de Montjuïc, Barcelona"},{"id":"calasaconca","name":"Cala sa Conca","sub":"S'AGARÓ · 95 KM","when":{"en":"day-trip idea","zh":"9/26 备选（远）"},"weight":0,"lat":41.8037,"lng":3.045,"query":"Cala Sa Conca, S'Agaró"}],"legs":{"airport":2,"gothic":2,"nord":2,"bogatell":2,"guell":1,"gracia":1},"events":[{"dest":"nord","type":"arrive","at":"09:00","buffer":20,"label":{"en":"Sun: leave for the 9:00 coach to Tossa","zh":"9/27 出门赶 9:00 Nord 发车的 Tossa 巴士"},"why":{"en":"{min} min ride + 20 min to buy tickets","zh":"路上 {min} 分 + 20 分买票缓冲"}},{"dest":"bogatell","type":"arrive","at":"20:30","buffer":25,"label":{"en":"Sun: leave to grab a fireworks spot","zh":"9/27 出门去 Bogatell 占位"},"why":{"en":"{min} min ride + 25 min to find a spot","zh":"路上 {min} 分 + 25 分找位子"}},{"dest":"bogatell","type":"return","at":"22:30","buffer":35,"alertOver":45,"label":{"en":"Back at the hotel after the fireworks","zh":"烟花散场后回到酒店"},"why":{"en":"ends 22:30 · {min} min + 35 min of crowds","zh":"22:30 散场 · 路上 {min} 分 + 35 分人流"}},{"dest":"guell","type":"arrive","at":"09:30","buffer":15,"label":{"en":"Mon: leave for Park Güell","zh":"9/28 出门去奎尔公园"},"why":{"en":"9:30 entry slot · {min} min + 15 min uphill","zh":"假设 9:30 入场 · 路上 {min} 分 + 15 分上山"}},{"dest":"airport","type":"arrive","at":"11:00","buffer":120,"label":{"en":"Wed: leave for the airport","zh":"9/30 出门飞布达佩斯"},"why":{"en":"11:00 flight · {min} min + 2 h check-in","zh":"假设 11:00 起飞 · 路上 {min} 分 + 2 小时值机"}}],"lineColors":{"6":"#E30613","24":"#E30613","59":"#E30613","L1":"#E1373B","L2":"#9B3E97","L3":"#00954F","L4":"#F5C400","L5":"#0079C1","L7":"#B5713E","L8":"#E5308A","L9S":"#FF7300","S1":"#1B77A8","S3":"#1B77A8","L86":"#7A8892","L95":"#7A8892","H*":"#0072BC","V*":"#00A94F","D20":"#7C3F98","A1":"#00478F","T4":"#0E9E9B","SARFA":"#2E7D63"},"hotels":[{"id":"hampton-fira","name":"Hampton by Hilton Barcelona Fira Gran Via","short":"Hampton Fira","address":"Plaça d'Europa 33, 08908 L'Hospitalet de Llobregat","area":{"en":"L'Hospitalet · trade-fair district","zh":"L'Hospitalet · 会展区"},"station":{"en":"Europa | Fira, 2 min walk","zh":"Europa | Fira（步行约 2 分钟）"},"lines":["L9S","L8","S3","L95"],"lat":41.3565,"lng":2.129,"price":162,"priceBasis":"night","transit":{"airport":{"min":34,"lines":["L9S"],"note":{"en":"L9 Sud, no changes","zh":"L9 Sud 直达，零换乘"}},"gothic":{"min":30,"lines":["L95","L3"],"note":{"en":"L95 → L3 to Liceu","zh":"L95 → L3 Liceu"}},"nord":{"min":29,"lines":["L95","L1"],"note":"L95 → L1 Arc de Triomf"},"bogatell":{"min":62,"lines":["L95","H16"],"note":{"en":"L95 → H16, about an hour","zh":"L95 → H16，全程约 1 小时"}},"guell":{"min":50,"lines":["L95","L3","24"],"note":{"en":"→ L3 Lesseps → bus 24 uphill","zh":"→ L3 Lesseps → 24 路上山"}},"sagrada":{"min":32,"lines":["L9S","L5"],"note":{"en":"L9S → change at Collblanc for L5","zh":"L9S → Collblanc 换 L5"}},"gracia":{"min":19,"lines":["L95"],"note":{"en":"L95 direct","zh":"L95 直达"}},"barceloneta":{"min":40,"lines":["L95","D20"],"note":"L95 → D20"},"calasaconca":{"min":125,"lines":["L95","L1","SARFA"],"note":{"en":"via Nord, then Sarfa coach","zh":"经 Nord 站转 Sarfa 长途巴士"}}},"reviews":{"checked":{"en":"Aug 2026","zh":"2026-08"},"area":3.5,"sources":[{"name":"Booking","score":8.5,"scale":10,"count":"2,865"},{"name":"Google","score":4.3,"scale":5,"count":"1,490"}],"sub":{"Location":8.7,"Staff":9,"Clean":9,"Comfort":9,"Facilities":8.8,"Value":8.2},"pros":{"en":"Breakfast included, clean standardised rooms, metro at the door — popular with trade-fair visitors.","zh":"含早餐，房间干净标准化；紧邻 Europa | Fira 站，会展期间常客很多。"},"cons":{"en":"Lowest Booking score of the four, and value (8.2) comes last too. Google rates the area only 3.5 for visitors.","zh":"四家里 Booking 总分最低，性价比 8.2 垫底；所在会展区 Google「适合游客」只有 3.5。"}}},{"id":"indigo-espanya","name":"Hotel Indigo Barcelona Plaza España","short":"Indigo Espanya","address":"Gran Via de les Corts Catalanes 322, 08004 Barcelona","area":"Plaça d'Espanya","station":{"en":"Espanya, 2 min walk · Aerobus stop at the door","zh":"Espanya（步行约 2 分钟）· Aerobus 站在门口"},"lines":["L1","L3","L8","S3","A1"],"lat":41.3753,"lng":2.1455,"price":194,"priceBasis":"night","transit":{"airport":{"min":25,"lines":["A1"],"note":{"en":"Aerobus A1 from the door, €7.75","zh":"Aerobus A1 门口发车，€7.75"}},"gothic":{"min":18,"lines":["L3"],"note":{"en":"L3 Espanya → Liceu, direct","zh":"L3 Espanya → Liceu 直达"}},"nord":{"min":15,"lines":["L1"],"note":{"en":"L1 direct, 7 min ride","zh":"L1 直达，车程 7 分钟"}},"bogatell":{"min":44,"lines":["L1","V23"],"note":"L1 → V23"},"guell":{"min":37,"lines":["L3","24"],"note":{"en":"L3 → Lesseps, walk up","zh":"L3 → Lesseps，步行上山"}},"sagrada":{"min":19,"lines":["L3","L5"],"note":{"en":"L3 → Diagonal, change to L5","zh":"L3 → Diagonal 换 L5"}},"gracia":{"min":11,"lines":["L3"],"note":{"en":"L1 or L3, direct","zh":"L1 或 L3 直达"}},"barceloneta":{"min":31,"lines":["L1","L4"],"note":{"en":"L1 → Urquinaona, change to L4","zh":"L1 → Urquinaona 换 L4"}},"calasaconca":{"min":110,"lines":["L1","SARFA"],"note":{"en":"L1 to Nord, then Sarfa coach","zh":"L1 到 Nord 转 Sarfa"}}},"reviews":{"checked":{"en":"Aug 2026","zh":"2026-08"},"area":4.1,"sources":[{"name":"Booking","score":8.9,"scale":10,"count":"3,383"},{"name":"Google","score":4.3,"scale":5,"count":"3,166"},{"name":"Tripadvisor","score":4.3,"scale":5,"count":"2,280"}],"sub":{"Location":9.2,"Staff":9.3,"Clean":9.2,"Comfort":9.3,"Facilities":9.1,"Value":8.4},"pros":{"en":"Highest Booking score of the four; first on location, staff and comfort. Guests keep mentioning the Aerobus stop outside.","zh":"四家里 Booking 最高，位置/服务/舒适都第一。Aerobus 就在门口，前台解决问题的好评很多。"},"cons":{"en":"Breakfast gets crowded at peak time. Value (8.4) is its weakest sub-score — worth it for the location, but not cheap.","zh":"早餐高峰期人挤；性价比 8.4 是六项里最低的——对得起位置，但不便宜。"}}},{"id":"zt-golden","name":"ZT The Golden Hotel Barcelona","short":"ZT Golden","address":"Carrer d'Àvila 135, 08018 Barcelona","area":"Poblenou / 22@","station":{"en":"Glòries, 7 min walk · Bogatell (L4)","zh":"Glòries（步行约 7 分钟）· Bogatell L4"},"lines":["L1","L4","T4","V23"],"lat":41.3998,"lng":2.1893,"price":182,"priceBasis":"night","transit":{"airport":{"min":54,"lines":["L1","A1"],"note":{"en":"L1 to the centre, then Aerobus","zh":"L1 到市中心换 Aerobus"}},"gothic":{"min":20,"lines":["L4"],"note":{"en":"L4 → Jaume I, direct","zh":"L4 → Jaume I 直达"}},"nord":{"min":14,"lines":["L1"],"note":{"en":"L1 from Glòries; 15 min on foot","zh":"L1 Glòries 直达；走路 15 分"}},"bogatell":{"min":23,"lines":["6"],"note":{"en":"bus 6 direct; 26 min on foot","zh":"6 路直达；走路 26 分"}},"guell":{"min":38,"lines":["V23","H6"],"note":"V23 → H6"},"sagrada":{"min":18,"lines":["L1","L2"],"note":"L1 Glòries → L2"},"gracia":{"min":15,"lines":["L1"],"note":{"en":"L1 direct","zh":"L1 直达"}},"barceloneta":{"min":27,"lines":["L4","59"],"note":{"en":"L4 → bus 59","zh":"L4 → 59 路"}},"calasaconca":{"min":109,"lines":["L1","SARFA"],"note":{"en":"L1 to Nord, then Sarfa coach","zh":"L1 到 Nord 转 Sarfa"}}},"reviews":{"checked":{"en":"Aug 2026","zh":"2026-08"},"area":3.5,"sources":[{"name":"Booking","score":8.7,"scale":10,"count":"2,794"},{"name":"Google","score":4.2,"scale":5,"count":"1,619"},{"name":"Tripadvisor","score":4.3,"scale":5,"count":"502"}],"sub":{"Location":8.6,"Staff":9,"Clean":9.1,"Comfort":9.1,"Facilities":8.9,"Value":8.3},"pros":{"en":"Rooftop pool and terrace are the most-praised feature; big rooms, best Wi-Fi of the four. Closest to the fireworks.","zh":"天台泳池 + 露台视野被夸最多；房间宽敞，WiFi 四家最高。离烟花海滩最近。"},"cons":{"en":"22@ is an office/residential district (area 3.5); some guests say they needed taxis or 15–25 min walks. Slowest to the airport.","zh":"22@ 是商务区，「适合游客」3.5；有住客说要打车或走 15–25 分钟。去机场最慢。"}}},{"id":"exe-mitre","name":"Exe Mitre","short":"Exe Mitre","address":"Carrer de Bertran 9-15, 08023 Barcelona","area":{"en":"Sant Gervasi, uphill","zh":"Sant Gervasi 半山"},"station":{"en":"El Putxet (FGC L7), 5 min walk","zh":"El Putxet（FGC L7，步行约 5 分钟）"},"lines":["L7","S1","H6"],"lat":41.402,"lng":2.14,"price":137,"priceBasis":"night","transit":{"airport":{"min":60,"lines":["L7","L5","L9S"],"note":{"en":"three changes","zh":"三段换乘"}},"gothic":{"min":24,"lines":["L7"],"note":{"en":"L7 to Catalunya, then 10 min walk","zh":"L7 到 Catalunya 再走 10 分钟"}},"nord":{"min":28,"lines":["L7","L1"],"note":"L7 → L1"},"bogatell":{"min":58,"lines":["L7","L5","V27"],"note":{"en":"three changes, nearly an hour","zh":"三段换乘，接近 1 小时"}},"guell":{"min":19,"lines":["H6"],"note":{"en":"H6 direct","zh":"H6 直达"}},"sagrada":{"min":24,"lines":["L7","L5"],"note":{"en":"L7 → Diagonal, change to L5","zh":"L7 → Diagonal 换 L5"}},"gracia":{"min":17,"lines":["L7"],"note":{"en":"L7 direct to Provença","zh":"L7 直达 Provença"}},"barceloneta":{"min":47,"lines":["H6","L4"],"note":"H6 → L4"},"calasaconca":{"min":123,"lines":["L7","L1","SARFA"],"note":{"en":"to Nord, then Sarfa coach","zh":"到 Nord 转 Sarfa"}}},"reviews":{"checked":{"en":"Aug 2026","zh":"2026-08"},"area":3.3,"sources":[{"name":"Booking","score":8.7,"scale":10,"count":"2,209"},{"name":"Google","score":4,"scale":5,"count":"1,147"}],"sub":{"Location":8.6,"Staff":9.3,"Clean":9.1,"Comfort":9.1,"Facilities":8.8,"Value":8.6},"pros":{"en":"Cheapest of the four, best value score (8.6), staff tied for first.","zh":"四家最便宜，性价比 8.6 最高，服务 9.3 并列第一。"},"cons":{"en":"Lowest Google score (4.0). Quiet hillside neighbourhood that is far from everything — an hour to the airport and the beach.","zh":"Google 4.0 最低；半山住宅区安静但离哪儿都不近，去机场和海滩都要 1 小时。"}}}],"notes":[{"tone":"warn","title":{"en":"The fireworks exit is the hardest trip of the week","zh":"9/27 烟花散场是全程最大的交通压力"},"body":[{"en":"This year's Piromusical moved to \u003cb>Bogatell beach\u003c/b>. Hundreds of thousands leave at once, and the nearest L4 station is a 17-minute walk.","zh":"Piromusical 今年移到 \u003cb>Bogatell 海滩\u003c/b>，几十万人同时散场，海滩离最近的 L4 站也要走 17 分钟。"},{"en":"The L4 station literally called “Bogatell” is the \u003cb>farthest\u003c/b> from the sand (1.7 km). Don't trust the name.","zh":"L4 那个叫「Bogatell」的站离沙滩反而最远（1.7 km）。住得越远，这一晚越难受。"}]},{"tone":"warn","title":{"en":"Cala sa Conca is not an evening trip","zh":"Cala sa Conca 不是「傍晚回来」的距离"},"body":[{"en":"It is 95 km away in S'Agaró: a little over \u003cb>2 hours each way\u003c/b> by public transport. Not on arrival day after a long-haul flight.","zh":"在 95 公里外的 S'Agaró，公共交通单程 \u003cb>2 小时出头\u003c/b>。落地当天叠在长途飞行上不现实。"}]},{"tone":"","title":{"en":"L9S and L95 are not the same thing","zh":"L9S 和 L95 完全不是一回事"},"chips":["L9S","L95","H16","V23"],"body":[{"en":"\u003cb>L + one digit\u003c/b> is metro. \u003cb>L + two digits\u003c/b> (70+) is a suburban bus. H buses run parallel to the coast, V buses run mountain-to-sea.","zh":"L 后跟\u003cb>一位数\u003c/b>是地铁，跟\u003cb>两位数\u003c/b>（70 以上）是都会区公交车。H = 横向公交，V = 纵向公交。"}]},{"tone":"good","title":{"en":"The airport metro needs its own ticket","zh":"机场地铁要单独买票"},"body":[{"en":"L9 Sud to the airport doesn't accept T-casual — buy the airport ticket (~€6). L'Hospitalet is zone 1, same fare as the centre.","zh":"L9 Sud 到机场不能用 T-casual，需要机场专用票（约 €6）。L'Hospitalet 属于 1 区，和市中心同价。"}]}]},{"id":"bud","name":{"en":"Budapest","zh":"布达佩斯"},"dates":{"en":"30 SEP–2 OCT","zh":"9.30–10.2"},"eyebrow":{"en":"Budapest · 30 Sep – 2 Oct 2026","zh":"Budapest · 30 set – 2 okt 2026"},"title":{"en":"Where to stay in Budapest","zh":"布达佩斯住哪儿"},"lede":{"en":"Leaving by train to Vienna, not by plane — so Keleti station weighs more than the airport.","zh":"离开是坐火车去维也纳，不是飞机——Keleti 火车站的权重比机场高。"},"nights":2,"days":[[{"en":"Wed 30","zh":"9.30 三"},{"en":"Arrive · Chain Bridge","zh":"抵达 · 链子桥夜景"}],[{"en":"Thu 1","zh":"10.1 四"},{"en":"Castle Hill + cruise","zh":"城堡山 + 夜游"}],[{"en":"Fri 2","zh":"10.2 五"},{"en":"Parliament · train out","zh":"国会 + 市场 · 火车走"}]],"mapRadiusKm":6,"destinations":[{"id":"airport","name":{"en":"Airport BUD","zh":"机场 BUD"},"short":{"en":"Airport","zh":"机场"},"sub":"FERENC LISZT T2","when":{"en":"arrive Wed","zh":"9/30 抵达"},"weight":1.2,"lat":47.4369,"lng":19.2556,"query":"Budapest Ferenc Liszt International Airport"},{"id":"castlehill","name":{"en":"Castle Hill (Fisherman's Bastion)","zh":"城堡山（渔人堡）"},"short":{"en":"Castle Hill","zh":"城堡山"},"sub":"HALÁSZBÁSTYA","when":{"en":"Thu morning","zh":"10/1 上午"},"weight":1.2,"lat":47.5025,"lng":19.0347,"query":"Halászbástya Budapest"},{"id":"basilica","name":{"en":"St Stephen's Basilica","zh":"圣伊什特万圣殿"},"short":{"en":"Basilica","zh":"圣殿"},"sub":"SZENT ISTVÁN","when":{"en":"Thu afternoon","zh":"10/1 下午"},"weight":1,"lat":47.5008,"lng":19.054,"query":"Szent István-bazilika Budapest"},{"id":"heroes","name":{"en":"Heroes' Square","zh":"英雄广场"},"sub":"HŐSÖK TERE","when":{"en":"Thu afternoon","zh":"10/1 下午"},"weight":0.8,"lat":47.515,"lng":19.0778,"query":"Hősök tere Budapest"},{"id":"pier","name":{"en":"Cruise pier","zh":"夜游码头"},"sub":"VIGADÓ TÉR","when":{"en":"Thu night · Danube cruise","zh":"10/1 晚 · 多瑙河夜游"},"weight":1.4,"lat":47.4954,"lng":19.0487,"query":"Vigadó téri hajóállomás Budapest"},{"id":"parliament","name":{"en":"Parliament","zh":"国会大厦"},"sub":"ORSZÁGHÁZ","when":{"en":"Fri 10:00 tour","zh":"10/2 上午 · 10:00 场"},"weight":1.3,"lat":47.5072,"lng":19.0455,"query":"Hungarian Parliament Building Budapest"},{"id":"market","name":{"en":"Great Market Hall","zh":"中央市场"},"short":"Market Hall","sub":"NAGY VÁSÁRCSARNOK","when":{"en":"Fri morning","zh":"10/2 上午"},"weight":1,"lat":47.4874,"lng":19.0587,"query":"Great Market Hall Budapest"},{"id":"keleti","name":{"en":"Keleti station","zh":"Keleti 火车站"},"short":"Keleti","sub":{"en":"TRAIN TO VIENNA","zh":"去维也纳"},"when":{"en":"Fri midday","zh":"10/2 中午"},"weight":1.4,"lat":47.5003,"lng":19.0839,"query":"Budapest-Keleti railway station"},{"id":"chain","name":{"en":"Chain Bridge","zh":"链子桥"},"sub":"SZÉCHENYI LÁNCHÍD","when":{"en":"Wed night","zh":"9/30 晚"},"weight":0.6,"lat":47.4989,"lng":19.0435,"query":"Széchenyi lánchíd Budapest"}],"legs":{"airport":1,"chain":2,"castlehill":1,"basilica":1,"heroes":1,"pier":2,"parliament":1,"market":1,"keleti":1},"events":[{"dest":"castlehill","type":"arrive","at":"09:00","buffer":15,"label":{"en":"Thu: leave for Castle Hill","zh":"10/1 出门上城堡山"},"why":{"en":"{min} min + 15 min funicular queue","zh":"路上 {min} 分 + 15 分缆车排队"}},{"dest":"pier","type":"arrive","at":"20:00","buffer":25,"label":{"en":"Thu: leave for the night cruise","zh":"10/1 出门去夜游码头"},"why":{"en":"boards 20:00 · {min} min + check-in","zh":"20:00 开船 · 路上 {min} 分 + 登船"}},{"dest":"parliament","type":"arrive","at":"10:00","buffer":25,"alertOver":30,"label":{"en":"Fri: leave for the 10:00 Parliament tour","zh":"10/2 赶国会 10:00 英语场"},"why":{"en":"{min} min + 25 min tickets & security","zh":"路上 {min} 分 + 25 分取票安检"}},{"dest":"keleti","type":"arrive","at":"13:00","buffer":30,"alertOver":25,"label":{"en":"Fri: leave for the train to Vienna","zh":"10/2 出门赶去维也纳的火车"},"why":{"en":"13:00 departure · {min} min + luggage buffer","zh":"假设 13:00 发车 · 路上 {min} 分 + 拖行李缓冲"}}],"lineColors":{"2":"#F0A500","15":"#009EE0","16":"#009EE0","19":"#F0A500","23":"#009EE0","41":"#F0A500","47":"#F0A500","49":"#F0A500","78":"#B3241C","105":"#009EE0","972":"#1B2A4A","M1":"#FFD800","M2":"#E41F18","M3":"#005CA9","M4":"#2CA24C","100E":"#12395F","200E":"#12395F","H5":"#008C45"},"hotels":[{"id":"bud-hampton","name":"Hampton by Hilton Budapest City Centre","short":{"en":"Hampton Centre","zh":"Hampton 市中心"},"address":"Dessewffy u. 7-11, 1066 Budapest","area":{"en":"North of the Basilica","zh":"圣殿北侧"},"station":{"en":"Oktogon (M1) · Nyugati (M3), 5 min walk","zh":"Oktogon（M1）· Nyugati（M3）步行约 5 分"},"lines":["M1","M3"],"lat":47.50432,"lng":19.05586,"price":111,"priceBasis":"night","transit":{"airport":{"min":52,"lines":["972","100E"],"note":{"en":"972 → 100E airport express","zh":"972 → 100E 机场快线"}},"castlehill":{"min":19,"lines":["16"],"note":{"en":"bus 16 straight up","zh":"16 路直达城堡区"}},"basilica":{"min":8,"lines":[],"note":{"en":"600 m on foot","zh":"走路 600 米"}},"heroes":{"min":16,"lines":["M1"],"note":{"en":"M1 direct","zh":"M1 直达"}},"pier":{"min":14,"lines":["M1"],"note":"M1 → Vörösmarty tér"},"parliament":{"min":11,"lines":["78"],"note":{"en":"trolleybus 78; or a 15 min walk","zh":"78 路；走路 15 分也行"}},"market":{"min":17,"lines":["M3"],"note":"M3"},"keleti":{"min":19,"lines":["78"],"note":{"en":"trolleybus 78 direct","zh":"78 路直达"}},"chain":{"min":19,"lines":["105"],"note":{"en":"bus 105; or 1.4 km on foot","zh":"105 路；走路 1.4 km"}}},"reviews":{"checked":{"en":"Aug 2026","zh":"2026-08"},"sources":[{"name":"Booking","score":9.1,"scale":10,"count":"6,381"},{"name":"Google","score":4.6,"scale":5,"count":"1,069"}],"sub":{"Location":9.6,"Staff":9.3,"Clean":9.3,"Comfort":9.2,"Facilities":9.1,"Value":8.9},"pros":{"en":"Best location score (9.6), cheapest, and best reviewed — the Basilica is an 8-minute walk.","zh":"位置 9.6 三家最高，最便宜还口碑最好；圣殿走路 8 分钟。"},"cons":{"en":"The airport needs a change; almost an hour each way.","zh":"去机场要换乘，单程近 1 小时。"}}},{"id":"bud-mercure","name":"Mercure Budapest Korona","short":"Mercure Korona","address":"Kecskeméti u. 14, 1053 Budapest","area":"Kálvin tér","station":{"en":"Kálvin tér (M3 + M4), 2 min walk","zh":"Kálvin tér（M3 + M4）步行约 2 分"},"lines":["M3","M4"],"lat":47.49021,"lng":19.06113,"price":114,"priceBasis":"night","transit":{"airport":{"min":41,"lines":["100E"],"note":{"en":"100E stops at Kálvin tér, direct","zh":"100E 在 Kálvin tér 停，直达"}},"castlehill":{"min":20,"lines":["49","16"],"note":{"en":"tram 49 → bus 16","zh":"49 路 → 16 路"}},"basilica":{"min":13,"lines":["15"],"note":{"en":"bus 15; or M3","zh":"15 路；M3 也行"}},"heroes":{"min":24,"lines":["49","M1"],"note":{"en":"tram 49 → M1","zh":"49 → M1"}},"pier":{"min":11,"lines":["23"],"note":{"en":"bus 23, or tram 47/49","zh":"23 路或 47/49"}},"parliament":{"min":15,"lines":["49","M2"],"note":{"en":"tram 49 → M2","zh":"49 → M2"}},"market":{"min":6,"lines":[],"note":{"en":"450 m on foot","zh":"走路 450 米"}},"keleti":{"min":9,"lines":["M4"],"note":{"en":"M4 direct","zh":"M4 直达"}},"chain":{"min":17,"lines":["15"],"note":{"en":"bus 15, or tram 2","zh":"15 路或 2 路电车"}}},"reviews":{"checked":{"en":"Aug 2026","zh":"2026-08"},"sources":[{"name":"Booking","score":8.8,"scale":10,"count":"1,245"},{"name":"Google","score":4.2,"scale":5,"count":"4,795"}],"sub":{"Location":9.5,"Staff":9.1,"Clean":9,"Comfort":9,"Facilities":8.8,"Value":8.6},"pros":{"en":"9 min to Keleti station and the airport bus stops outside — the smoothest fit for a leave-by-train itinerary.","zh":"去 Keleti 火车站 9 分钟、机场 100E 门口直达——对这次「火车走」的行程最顺。"},"cons":{"en":"Google 4.2, the lowest of the three.","zh":"Google 4.2，是三家里最低的。"}}},{"id":"bud-novotel","name":"Novotel Budapest Danube","short":"Novotel Danube","address":"Bem rkp. 33-34, 1027 Budapest","area":{"en":"Buda riverside, facing Parliament","zh":"布达河岸 · 正对国会"},"station":{"en":"Batthyány tér (M2 + H5), 8 min walk","zh":"Batthyány tér（M2 + H5）步行约 8 分"},"lines":["M2","H5"],"lat":47.50842,"lng":19.03898,"price":179,"priceBasis":"night","transit":{"airport":{"min":60,"lines":["M2","100E"],"note":{"en":"M2 → Deák tér, then 100E","zh":"M2 → Deák tér 换 100E"}},"castlehill":{"min":13,"lines":["19"],"note":{"en":"tram 19/41","zh":"19/41 电车"}},"basilica":{"min":19,"lines":["M2"],"note":{"en":"M2 across the river","zh":"M2 过河"}},"heroes":{"min":29,"lines":["M2","M1"],"note":"M2 → M1"},"pier":{"min":20,"lines":["M2"],"note":"M2 → Vörösmarty tér"},"parliament":{"min":11,"lines":["M2"],"note":{"en":"M2, one stop","zh":"M2 一站"}},"market":{"min":21,"lines":["19"],"note":{"en":"tram 19/41 along the river","zh":"19/41 电车沿河"}},"keleti":{"min":17,"lines":["M2"],"note":{"en":"M2 direct","zh":"M2 直达"}},"chain":{"min":11,"lines":["19"],"note":{"en":"tram 19/41","zh":"19/41 电车"}}},"reviews":{"checked":{"en":"Aug 2026","zh":"2026-08"},"sources":[{"name":"Booking","score":8.6,"scale":10,"count":"2,245"},{"name":"Google","score":4.3,"scale":5,"count":"3,444"}],"sub":{"Location":9.4,"Staff":8.8,"Clean":8.8,"Comfort":8.8,"Facilities":8.5,"Value":8.3},"pros":{"en":"River-view rooms look straight at Parliament.","zh":"河景房正对国会大厦。"},"cons":{"en":"60% more expensive and the slowest of the three for this itinerary.","zh":"贵了六成，交通却是三家里最差的一家。"}}}],"notes":[{"tone":"warn","title":{"en":"Book Parliament now — only the 10:00 slot fits","zh":"国会大厦：现在就得订，只有 10:00 场来得及"},"body":[{"en":"Guided tours only; English slots sell out \u003cb>2–4 weeks ahead\u003c/b> in season. With a midday train, \u003cb>only 10:00 works\u003c/b>.","zh":"只能跟导览团，英语场旺季常提前 \u003cb>2–4 周售罄\u003c/b>。10/2 中午要赶火车，\u003cb>只有 10:00 场排得开\u003c/b>。"}]},{"tone":"","title":{"en":"The 100E airport bus has its own ticket","zh":"机场 100E 要单独买票"},"chips":["100E","200E","M3"],"body":[{"en":"~40 min to Deák tér on a \u003cb>2,500 Ft\u003c/b> special ticket. Cheaper: 200E then M3, 15–20 min slower.","zh":"约 40 分钟到 Deák tér，\u003cb>2,500 Ft\u003c/b> 专用票。省钱替代：200E 换 M3，多 15–20 分钟。"}]},{"tone":"good","title":{"en":"Skip the funicular","zh":"上城堡山不一定坐缆车"},"chips":["16"],"body":[{"en":"The funicular is ~4,500 Ft for a one-minute ride. \u003cb>Bus 16\u003c/b> from Deák tér drives into the castle district on a normal ticket.","zh":"缆车单程约 4,500 Ft、只坐 1 分钟。\u003cb>16 路\u003c/b>从 Deák tér 直接开进城堡区，用普通车票。"}]}]},{"id":"vie","name":{"en":"Vienna","zh":"维也纳"},"dates":{"en":"2–5 OCT","zh":"10.2–10.5"},"eyebrow":{"en":"Wien · 2–5 Oct 2026","zh":"Wien · 2–5 Okt 2026"},"title":{"en":"Where to stay in Vienna","zh":"维也纳住哪儿"},"lede":{"en":"Arriving by train at the Hauptbahnhof, leaving from the airport three days later.","zh":"10/2 坐火车从布达佩斯到中央车站，10/5 从机场离开。"},"nights":3,"days":[[{"en":"Fri 2","zh":"10.2 五"},{"en":"Arrive by train","zh":"火车抵达"}],[{"en":"Sat 3","zh":"10.3 六"},{"en":"Schönbrunn + opera","zh":"美泉宫 + 歌剧"}],[{"en":"Sun 4","zh":"10.4 日"},{"en":"Belvedere","zh":"美景宫"}],[{"en":"Mon 5","zh":"10.5 一"},{"en":"Fly out","zh":"离开"}]],"mapRadiusKm":7,"destinations":[{"id":"hbf","name":{"en":"Hauptbahnhof","zh":"维也纳中央车站"},"short":{"en":"Hbf","zh":"中央车站"},"sub":"WIEN HBF","when":{"en":"arrive Fri","zh":"10/2 火车抵达"},"weight":1.2,"lat":48.1854,"lng":16.3765,"query":"Wien Hauptbahnhof"},{"id":"stephans","name":{"en":"St Stephen's Cathedral","zh":"圣斯蒂芬大教堂"},"short":{"en":"Stephansdom","zh":"大教堂"},"sub":{"en":"OLD TOWN","zh":"STEPHANSDOM"},"when":{"en":"Fri evening","zh":"10/2 晚"},"weight":1.2,"lat":48.2085,"lng":16.3735,"query":"Stephansdom Wien"},{"id":"schonbrunn","name":{"en":"Schönbrunn Palace","zh":"美泉宫"},"short":"Schönbrunn","sub":{"en":"SCHLOSS","zh":"SCHÖNBRUNN"},"when":{"en":"Sat morning","zh":"10/3 上午"},"weight":1.2,"lat":48.1845,"lng":16.3122,"query":"Schloss Schönbrunn Wien"},{"id":"ring","name":{"en":"Ringstraße museums & opera","zh":"环城文化区（博物馆·歌剧院）"},"short":{"en":"Museums + opera","zh":"环城文化区"},"sub":"MQ · KHM · STAATSOPER","when":{"en":"Sat afternoon + night","zh":"10/3 下午 + 晚"},"weight":1.4,"lat":48.2038,"lng":16.3614,"query":"Kunsthistorisches Museum Wien"},{"id":"belvedere","name":{"en":"Belvedere","zh":"美景宫"},"sub":{"en":"KLIMT'S THE KISS","zh":"《吻》"},"when":{"en":"Sun morning","zh":"10/4 上午"},"weight":1,"lat":48.1915,"lng":16.3809,"query":"Schloss Belvedere Wien"},{"id":"naschmarkt","name":"Naschmarkt","sub":{"en":"CLOSED SUNDAYS","zh":"周日不开市"},"when":{"en":"Sun afternoon","zh":"10/4 下午"},"weight":0.8,"lat":48.1985,"lng":16.3629,"query":"Naschmarkt Wien"},{"id":"airport","name":{"en":"Airport VIE","zh":"机场 VIE"},"short":{"en":"Airport","zh":"机场"},"sub":"18 KM","when":{"en":"leave Mon","zh":"10/5 离开"},"weight":1.3,"lat":48.1103,"lng":16.5697,"query":"Vienna International Airport"}],"legs":{"hbf":1,"stephans":2,"schonbrunn":1,"ring":2,"belvedere":1,"naschmarkt":1,"airport":1},"events":[{"dest":"schonbrunn","type":"arrive","at":"09:00","buffer":15,"label":{"en":"Sat: leave for Schönbrunn","zh":"10/3 出门去美泉宫"},"why":{"en":"{min} min + 15 min tickets & security","zh":"路上 {min} 分 + 15 分取票安检"}},{"dest":"ring","type":"arrive","at":"18:10","buffer":0,"alertOver":25,"label":{"en":"Sat: queue for opera standing tickets","zh":"10/3 去歌剧院排立席"},"why":{"en":"19:30 curtain, standing sales open 80 min before · {min} min","zh":"19:30 开演，立席提前 80 分钟开卖 · 路上 {min} 分"}},{"dest":"ring","type":"return","at":"22:30","buffer":10,"label":{"en":"Back at the hotel after the opera","zh":"散场回到酒店"},"why":{"en":"ends ~22:30 · {min} min","zh":"22:30 散场 · 路上 {min} 分"}},{"dest":"airport","type":"arrive","at":"11:00","buffer":120,"label":{"en":"Mon: leave for the airport","zh":"10/5 出门去机场"},"why":{"en":"11:00 flight · {min} min + 2 h","zh":"假设 11:00 起飞 · 路上 {min} 分 + 2 小时"}}],"lineColors":{"1":"#B01B2E","71":"#B01B2E","U1":"#E20A16","U2":"#9B5BA5","U3":"#F07E20","U4":"#009C48","U6":"#96622D","D":"#B01B2E","1A":"#1D4F91","RJ":"#E2001A","S7":"#0075BF","S1":"#0075BF","CAT":"#76B72A"},"hotels":[{"id":"vie-ibis","name":"ibis Wien Hauptbahnhof","short":"ibis Hbf","address":"Canettistraße 8, 1100 Wien","area":{"en":"Next to the main station","zh":"中央车站旁"},"station":{"en":"Wien Hbf (U1 + S-Bahn + tram D), 150 m","zh":"Wien Hbf（U1 + S-Bahn + 电车 D）步行 150 米"},"lines":["U1","S1","D"],"lat":48.1857,"lng":16.37867,"price":110,"priceBasis":"night","transit":{"hbf":{"min":2,"lines":[],"note":{"en":"150 m on foot","zh":"走路 150 米"}},"stephans":{"min":14,"lines":["U1"],"note":{"en":"U1 direct","zh":"U1 直达"}},"schonbrunn":{"min":36,"lines":["U1","U4"],"note":{"en":"U1 → Karlsplatz, change to U4","zh":"U1 → Karlsplatz 换 U4"}},"ring":{"min":24,"lines":["D"],"note":{"en":"tram D direct","zh":"D 路电车直达"}},"belvedere":{"min":11,"lines":["D"],"note":{"en":"tram D, 6 min; or a 12 min walk","zh":"D 路 6 分钟；走路 12 分"}},"naschmarkt":{"min":23,"lines":["U1"],"note":"U1 → Karlsplatz"},"airport":{"min":17,"lines":["RJ"],"note":{"en":"Railjet, 14 min to VIE","zh":"Railjet 14 分钟直达 VIE"}}},"reviews":{"checked":{"en":"Aug 2026","zh":"2026-08"},"sources":[{"name":"Booking","score":8.6,"scale":10,"count":"11,371"},{"name":"Google","score":4.4,"scale":5,"count":"3,711"}],"sub":{"Location":9.5,"Staff":9.1,"Clean":8.9,"Comfort":8.8,"Facilities":8.5,"Value":8.5},"pros":{"en":"Two minutes from the train you arrive on, 17 from the airport you leave from — almost zero commute on the travel days.","zh":"火车下车走 2 分钟到，去机场 17 分钟——首尾两天几乎零通勤。"},"cons":{"en":"Facilities 8.5; a standard budget chain.","zh":"设施 8.5 偏低，是标准经济型连锁。"}}},{"id":"vie-est","name":"EST Hotel Palais Chotek","short":"EST Chotek","address":"Währinger Str. 28, 1090 Wien","area":"Alsergrund","station":{"en":"Schottentor (U2 + trams), 8 min walk","zh":"Schottentor（U2 + 电车）步行约 8 分"},"lines":["U2","D","1"],"lat":48.21896,"lng":16.3583,"price":237,"priceBasis":"night","transit":{"hbf":{"min":29,"lines":["U2","U1"],"note":{"en":"U2 → Karlsplatz, change to U1","zh":"U2 → Karlsplatz 换 U1"}},"stephans":{"min":19,"lines":["1A"],"note":{"en":"minibus 1A; 24 min on foot","zh":"1A 小巴；走路 24 分"}},"schonbrunn":{"min":40,"lines":["U4"],"note":{"en":"U4 direct","zh":"U4 直达"}},"ring":{"min":19,"lines":["U2"],"note":{"en":"U2 direct — the one leg it wins","zh":"U2 直达 — 它唯一赢的一项"}},"belvedere":{"min":33,"lines":["D"],"note":{"en":"tram D","zh":"D 路电车"}},"naschmarkt":{"min":27,"lines":["U2"],"note":"U2 → Karlsplatz"},"airport":{"min":44,"lines":["1","CAT"],"note":{"en":"tram, then airport bus or CAT","zh":"换乘机场巴士或 CAT"}}},"reviews":{"checked":{"en":"Aug 2026","zh":"2026-08"},"sources":[{"name":"Booking","score":9.4,"scale":10,"count":"626"},{"name":"Google","score":4.8,"scale":5,"count":"115"}],"pros":{"en":"A converted palais with outstanding reviews.","zh":"宫殿改建精品酒店，口碑极高。"},"cons":{"en":"More than twice the price of the ibis, with far fewer reviews; far from both the station and the airport.","zh":"价格是 ibis 的两倍多，评论数少；离中央车站和机场都远。"}}}],"notes":[{"tone":"warn","title":{"en":"Sunday: the Naschmarkt stalls are closed","zh":"10/4 是周日，Naschmarkt 不开市"},"body":[{"en":"Only the restaurants open on Sundays. Move it to \u003cb>Saturday afternoon\u003c/b> if you want the market itself.","zh":"摊位周日全关，只有餐厅咖啡馆开。想逛的话挪到 \u003cb>10/3 周六下午\u003c/b>。"}]},{"tone":"warn","title":{"en":"Opera standing tickets mean queueing","zh":"歌剧院立席要排队"},"body":[{"en":"€13–18, on sale 80 minutes before curtain at a side window on Operngasse. Popular nights: queue 1.5–2 h early.","zh":"€13–18，开演前 80 分钟才开卖，热门场次提前 1.5–2 小时去排。入口在 Operngasse 侧。"}]},{"tone":"good","title":{"en":"Stay at the Hbf and the airport stops mattering","zh":"住中央车站，机场几乎不用考虑"},"chips":["RJ","S7","CAT"],"body":[{"en":"Railjet to VIE in ~15 min. S7 is cheapest; CAT is fast but several times the price.","zh":"Railjet 到 VIE 约 15 分钟；S7 最便宜；CAT 快但贵几倍。"}]}]}]}</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+"use strict";
+/* ============================================================
+   where-to-stay · report renderer
+   Data: the JSON in #trip-data (see references/schema.md).
+   Your edits (prices, minutes, added hotels) live in localStorage
+   as patches over that data, so re-generating the page keeps them.
+   ============================================================ */
+
+const REPO='https://github.com/Cupid0320/where-to-stay';
+
+const I18N={
+ en:{rank:'Ranking',rankSub:'Overall = weighted mix of transit, reviews and price. Drag the sliders to match how you travel.',
+  weights:'Weights',transit:'Transit',reviews:'Reviews',price:'Price',overall:'Overall',perNight:'/ night',
+  map:'Map',mapSub:'Pick a hotel to see how long it takes to reach every stop',
+  hotels:'Hotels',hotelsSub:'Click any number to edit it. ↗ opens that exact transit route in Google Maps.',
+  priceLbl:'Price · yours',transitLbl:'Transit score',night:'night',total:'total',nightsTotal:n=>`${n} nights = `,avgNight:n=>`÷ ${n} nights = `,
+  noPrice:'not entered',del:'Remove',delQ:n=>`Remove “${n}”?`,
+  reviewsLbl:'What guests say',pros:'+',cons:'−',area:'area for visitors',
+  noTransit:'No transit data yet. Fill a few cells, or ask Claude to research this hotel and re-run the skill.',
+  est:'≈ estimated from straight-line distance — replace with a real lookup',
+  leave:'When you need to walk out the door',
+  cmp:'Time vs money',cmpSub:'Total minutes on the trips you will actually make, against what you pay',
+  nights:'Nights',worth:'My time is worth',perHour:'/ hour',
+  cmpNote:'Legs counted: ',cmpNone:'Fill in price and every counted leg for at least one hotel to see this comparison.',
+  cheapest:'cheapest',notWorth:'not worth it',bestValue:'best true cost',
+  payMore:(p,t,r)=>`Pay <b>${p}</b> more, save <b>${t}</b> · that's ${r} per hour saved`,
+  slower:(p,t)=>`Costs ${p} more and is ${t}`,sameTime:'just as slow',slowerBy:t=>`slower by ${t}`,
+  trueCost:'true cost',excluded:'Not ranked (missing price or minutes): ',
+  notes:'Things that bite',notesSub:'Checked facts for these exact dates',
+  add:'Add a hotel',addSub:'Creates an empty card — fill minutes yourself, or send the name to Claude',
+  fName:'Hotel name',fAddr:'Address',fStation:'Nearest station',fLL:'Lat, lng (for the map)',fPrice:'Price per night',
+  create:'Create',reset:'Discard my edits',resetQ:'Discard every price, minute and hotel you changed or added on this device?',
+  saved:'Edits are saved in this browser only.',
+  export:'Copy this trip back to Claude (includes your edits)',exportHint:'Paste it into Claude Code and say “update my where-to-stay report”.',
+  copy:'Copy JSON',copied:'Copied',
+  min:'min',band:['very close','easy','ok','far','very far'],grade:['excellent','good','fair','remote'],
+  filled:(a,b)=>`${a}/${b} filled`,legendH:'Hotel',legendC:'Must-go stop',legendO:'Optional stop',
+  legendLine:'Line colour = how long it takes',far:'Off-map: ',
+  made:'Made with',open:'Open a trip.json',dropHint:'Drop a <code>trip.json</code> here, or',choose:'choose a file',
+  dataAsOf:'Data checked',sources:'Sources',top:'top pick',sub:{}},
+ zh:{rank:'综合排名',rankSub:'总分 = 交通、口碑、价格三项加权。拖动滑块，按你自己的出行习惯调权重。',
+  weights:'权重',transit:'交通',reviews:'口碑',price:'价格',overall:'总分',perNight:'/ 晚',
+  map:'地图',mapSub:'选一家酒店，看它到每个目的地要多久',
+  hotels:'候选酒店',hotelsSub:'点任何数字都能直接改；每行 ↗ 在 Google Maps 打开这条公交路线',
+  priceLbl:'价格 · 手动记',transitLbl:'交通便利度',night:'每晚',total:'总价',nightsTotal:n=>`${n} 晚合计 `,avgNight:n=>`${n} 晚均摊 `,
+  noPrice:'还没填',del:'删除这家',delQ:n=>`删除「${n}」？`,
+  reviewsLbl:'口碑',pros:'好',cons:'差',area:'街区适合游客',
+  noTransit:'这家还没有交通数据。点分钟数直接填，或者把酒店名发给 Claude，让它查完重新生成。',
+  est:'≈ 按直线距离估算的，建议换成真实查询结果',
+  leave:'按这些时间，你得几点出门',
+  cmp:'时间和钱放在一起',cmpSub:'按你真正要跑的路段加总通勤时间，和总价对比',
+  nights:'住几晚',worth:'我的时间值',perHour:'/ 小时',
+  cmpNote:'计入的路段：',cmpNone:'至少有一家酒店填齐价格和所有计入路段的分钟数，这里才会排出高下。',
+  cheapest:'最便宜',notWorth:'不划算',bestValue:'综合成本最低',
+  payMore:(p,t,r)=>`多花 <b>${p}</b>，省 <b>${t}</b> · 折 ${r}/小时`,
+  slower:(p,t)=>`贵 ${p}，路上还${t}`,sameTime:'一样久',slowerBy:t=>`更慢 ${t}`,
+  trueCost:'含时间成本',excluded:'未参与排名（价格或分钟数没填全）：',
+  notes:'几个会咬人的细节',notesSub:'针对这几天核对过的事实，不是猜测',
+  add:'加一家酒店',addSub:'先建空条目，再逐格填时间 — 或者把名字发给 Claude',
+  fName:'酒店名',fAddr:'地址',fStation:'最近车站',fLL:'经纬度（用于地图）',fPrice:'每晚价格',
+  create:'建立条目',reset:'撤销我的所有修改',resetQ:'撤销你在这台设备上改过的价格、分钟数和新增的酒店？',
+  saved:'修改只存在这台设备的浏览器里。',
+  export:'把这份行程（含你的修改）交回给 Claude',exportHint:'贴进 Claude Code，说一句「更新我的 where-to-stay 报告」。',
+  copy:'复制 JSON',copied:'已复制',
+  min:'分',band:['很近','方便','一般','偏远','很远'],grade:['优','良','中','偏远'],
+  filled:(a,b)=>`只填了 ${a}/${b}`,legendH:'酒店',legendC:'必到点',legendO:'备选点',
+  legendLine:'连线颜色 = 路上要多久',far:'图外：',
+  made:'生成工具',open:'打开 trip.json',dropHint:'把 <code>trip.json</code> 拖到这里，或者',choose:'选择文件',
+  dataAsOf:'数据核对于',sources:'来源',top:'首选',
+  sub:{Location:'位置',Staff:'员工',Clean:'清洁',Cleanliness:'清洁',Comfort:'舒适',Facilities:'设施',Value:'性价比','Value for money':'性价比','Wi-Fi':'WiFi','Free WiFi':'WiFi'}}
+};
+
+let RAW=null, TRIP=null, TRIP_EN=null, LANG='en', T=I18N.en, CITY=null, SEL=null, MAP=null, MAPLAYERS=null;
+const LANGS=['en','zh'];
+// Any text in trip.json may be a plain string or {"en": "...", "zh": "..."}.
+function isLangObj(o){if(!o||typeof o!=='object'||Array.isArray(o)) return false;const k=Object.keys(o);return k.length>0&&k.every(x=>LANGS.indexOf(x)>=0);}
+function localize(v,lang){
+  if(Array.isArray(v)) return v.map(x=>localize(x,lang));
+  if(isLangObj(v)){const x=v[lang]!=null?v[lang]:v.en!=null?v.en:v[Object.keys(v)[0]];return localize(x,lang);}
+  if(v&&typeof v==='object'){const o={};for(const k in v) o[k]=localize(v[k],lang);return o;}
+  return v;
+}
+const W={transit:50,reviews:30,price:20};
+
+/* ---------------- utils ---------------- */
+const $=id=>document.getElementById(id);
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+// allow <b> and <br> inside prose written by Claude; everything else is escaped
+function prose(s){return esc(s).replace(/&lt;(\/?)b&gt;/g,'<$1b>').replace(/&lt;br\s*\/?&gt;/g,'<br>');}
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function clone(o){return JSON.parse(JSON.stringify(o));}
+function money(n,c){return (c||'')+Math.round(n).toLocaleString('en-US');}
+function hm(min){const x=Math.round(min);return x<60? x+' '+T.min : Math.floor(x/60)+'h'+String(x%60).padStart(2,'0');}
+function toMin(s){const [h,m]=String(s).split(':').map(Number);return h*60+(m||0);}
+function fmt(t){const d=t>=1440?' (+1)':t<0?' (−1)':'';t=((t%1440)+1440)%1440;return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')+d;}
+function km(a,b){const R=6371,r=Math.PI/180,dl=(b.lat-a.lat)*r,dn=(b.lng-a.lng)*r;
+  const x=Math.sin(dl/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x));}
+function hasLL(o){return o&&typeof o.lat==='number'&&typeof o.lng==='number';}
+
+/* ---------------- persistence: patches over the seed data ---------------- */
+function tripKey(){return RAW.id||JSON.stringify(RAW.title)||'trip';}
+function storeKey(){return 'wts:'+tripKey()+':'+CITY.id;}
+function loadPatch(){try{const r=localStorage.getItem(storeKey());if(r) return JSON.parse(r);}catch(e){} return {edits:{},added:[],removed:[],nights:null};}
+function savePatch(p){try{localStorage.setItem(storeKey(),JSON.stringify(p));}catch(e){}}
+let PATCH=null;
+function hotels(){return hotelsOf(CITY);}
+function hotelsOf(city){
+  const list=(city.hotels||[]).filter(h=>PATCH.removed.indexOf(h.id)<0).map(clone).concat(PATCH.added.map(clone));
+  list.forEach(h=>{const e=PATCH.edits[h.id]; if(!e) return;
+    if('price' in e) h.price=e.price; if(e.priceBasis) h.priceBasis=e.priceBasis;
+    if(e.t){h.transit=h.transit||{}; for(const k in e.t){h.transit[k]=Object.assign({},h.transit[k]||{},{min:e.t[k],est:false,user:true});}}});
+  return list;
+}
+function edit(hid,fn){PATCH.edits[hid]=PATCH.edits[hid]||{}; fn(PATCH.edits[hid]); savePatch(PATCH);}
+function nights(){return PATCH.nights||CITY.nights||1;}
+
+/* ---------------- transit ---------------- */
+function dests(){return CITY.destinations||[];}
+function scored(){return dests().filter(d=>(d.weight==null?1:d.weight)>0);}
+function estimate(h,d){
+  if(!hasLL(h)||!hasLL(d)) return null;
+  const k=km(h,d)*1.3;                      // street detour factor
+  if(k<1.6) return Math.max(3,Math.round(k/4.6*60));             // walk
+  return Math.round((10+k/(k>15?40:19)*60)/5)*5;                  // wait + ride, rounded to 5
+}
+function leg(h,d){
+  const r=h.transit&&h.transit[d.id];
+  if(r&&r.min!=null&&!isNaN(r.min)) return {min:+r.min,lines:r.lines||[],note:r.note||'',est:!!r.est};
+  const e=estimate(h,d);
+  return e==null? {min:null,lines:[],note:'',est:false} : {min:e,lines:[],note:'',est:true};
+}
+
+/* ---------------- scores ---------------- */
+function destScore(m){return m==null?null:clamp(100*(1-(m-15)/70),0,100);}  // 15 min → 100, 85 min → 0
+function transitScore(h){
+  let a=0,b=0,real=0,n=0;
+  scored().forEach(d=>{n++;const l=leg(h,d);const v=destScore(l.min);if(v==null) return;
+    const w=d.weight==null?1:d.weight;a+=v*w;b+=w;if(!l.est) real++;});
+  return {s:b?Math.round(a/b):null,real,n};
+}
+function reviewScore(h){
+  const s=(h.reviews&&h.reviews.sources)||[];let a=0,n=0;
+  s.forEach(x=>{if(x.score==null) return;a+=x.score/(x.scale||10);n++;});
+  if(!n) return null;
+  return Math.round(clamp((a/n-0.72)/0.22*100,0,100));          // 7.2/10 → 0, 9.4/10 → 100
+}
+function perNight(h){if(h.price==null||h.price==='') return null;const p=+h.price;if(!(p>0)) return null;return h.priceBasis==='total'?p/nights():p;}
+function priceScore(h,all){
+  const p=perNight(h);if(p==null) return null;
+  const ps=all.map(perNight).filter(x=>x!=null);const min=Math.min(...ps);
+  return Math.round(100*Math.pow(min/p,1.6));
+}
+function overall(h,all){
+  const parts=[[transitScore(h).s,W.transit],[reviewScore(h),W.reviews],[priceScore(h,all),W.price]];
+  let a=0,b=0;parts.forEach(([v,w])=>{if(v==null||!w) return;a+=v*w;b+=w;});
+  return b?Math.round(a/b):null;
+}
+function band(m){
+  if(m==null) return {c:'var(--ink-3)',bg:'var(--surface-3)',l:'—',hex:'#7C8B96'};
+  if(m<=22) return {c:'var(--good)',bg:'var(--good-bg)',l:T.band[0],hex:'#1E7A4B'};
+  if(m<=35) return {c:'var(--good)',bg:'var(--good-bg)',l:T.band[1],hex:'#3E9A62'};
+  if(m<=50) return {c:'var(--ok)',bg:'var(--ok-bg)',l:T.band[2],hex:'#B8860B'};
+  if(m<=70) return {c:'var(--warn)',bg:'var(--warn-bg)',l:T.band[3],hex:'#C9602F'};
+  return {c:'var(--bad)',bg:'var(--bad-bg)',l:T.band[4],hex:'#B3302A'};
+}
+function grade(s){
+  if(s==null) return {t:'—',c:'var(--ink-3)'};
+  if(s>=80) return {t:T.grade[0],c:'var(--good)'};
+  if(s>=65) return {t:T.grade[1],c:'var(--good)'};
+  if(s>=50) return {t:T.grade[2],c:'var(--ok)'};
+  return {t:T.grade[3],c:'var(--warn)'};
+}
+function scoreColor(s){return s==null?'var(--ink-3)':s>=75?'var(--good)':s>=55?'var(--accent)':s>=40?'var(--ok)':'var(--warn)';}
+
+/* ---------------- line chips ---------------- */
+function lineColor(code){
+  const m=CITY.lineColors||{};
+  if(m[code]) return m[code];
+  for(const k in m){ if(k.endsWith('*') && code.startsWith(k.slice(0,-1))) return m[k]; }
+  let h=0;for(const ch of code) h=(h*31+ch.charCodeAt(0))%360;
+  return `hsl(${h} 45% 42%)`;
+}
+function lightText(c){ // true when the chip colour is light enough to need dark text
+  const m=/^#([0-9a-f]{6})$/i.exec(c);if(!m) return false;const n=parseInt(m[1],16);
+  return (0.299*(n>>16)+0.587*((n>>8)&255)+0.114*(n&255))>170;}
+function chips(cs){return (cs||[]).map(c=>{const col=lineColor(c);
+  return `<span class="chip" style="background:${col};color:${lightText(col)?'#1A1A1A':'#fff'}">${esc(c)}</span>`;}).join('');}
+
+/* ============================================================ render */
+function boot(){
+  const raw=$('trip-data').textContent.trim();
+  let data=null;
+  try{data=JSON.parse(raw.replace(/^\/\*__TRIP_DATA__\*\//,''));}catch(e){data=null;}
+  const q=new URLSearchParams(location.search).get('trip');
+  if(!data&&q){fetch(q).then(r=>r.json()).then(start).catch(()=>dropZone());return;}
+  if(!data){dropZone();return;}
+  start(data);
+}
+function start(data){
+  RAW=data;
+  const qs=new URLSearchParams(location.search);
+  let stored=null;try{stored=localStorage.getItem('wts:lang');}catch(e){}
+  const nav=(navigator.language||'').toLowerCase().startsWith('zh')?'zh':'en';
+  LANG=[qs.get('lang'),stored,RAW.lang,nav].find(x=>LANGS.indexOf(x)>=0)||'en';
+  applyLang();
+  if(TRIP.weights) Object.assign(W,TRIP.weights);
+  try{const w=JSON.parse(localStorage.getItem('wts:w:'+tripKey())||'null');if(w) Object.assign(W,w);}catch(e){}
+  const want=qs.get('city')||localStorage.getItem('wts:city:'+tripKey());
+  setCity((TRIP.cities.find(c=>c.id===want)||TRIP.cities[0]).id);
+}
+function applyLang(){
+  TRIP=localize(RAW,LANG);TRIP_EN=localize(RAW,'en');T=I18N[LANG];
+  document.documentElement.lang=LANG==='zh'?'zh-CN':'en';
+  document.title=(TRIP.title||'Where to stay');
+}
+function setLang(l){
+  if(l===LANG) return;LANG=l;try{localStorage.setItem('wts:lang',l);}catch(e){}
+  const keep=SEL,y=scrollY;applyLang();setCity(CITY.id,keep);scrollTo(0,y);
+}
+function setCity(id,keepSel){
+  CITY=TRIP.cities.find(c=>c.id===id);PATCH=loadPatch();
+  try{localStorage.setItem('wts:city:'+tripKey(),id);}catch(e){}
+  $('langsw').innerHTML=LANGS.map(l=>`<button data-lang="${l}" aria-pressed="${l===LANG}">${l==='en'?'EN':'中文'}</button>`).join('');
+  $('eyebrow').textContent=CITY.eyebrow||'';
+  $('title').textContent=CITY.title||TRIP.title||'';
+  $('lede').textContent=CITY.lede||'';
+  $('tabs').innerHTML=TRIP.cities.length>1?TRIP.cities.map(c=>
+    `<button role="tab" data-city="${esc(c.id)}" aria-selected="${c.id===id}">${esc(c.name)}${c.dates?`<em>${esc(c.dates)}</em>`:''}</button>`).join(''):'';
+  $('days').innerHTML=(CITY.days||[]).map(d=>`<div class="day"><b>${esc(d.date||d[0])}</b><span>${esc(d.plan||d[1])}</span></div>`).join('');
+  const hs=hotels();
+  const ranked=rank(hs);SEL=keepSel&&hs.some(h=>h.id===keepSel)?keepSel:ranked.length?ranked[0].h.id:null;
+  layout();renderAll();
+}
+function layout(){
+  $('app').innerHTML=`
+  <section class="sec"><div class="sec-head"><h2>${T.rank}</h2><p>${T.rankSub}</p></div>
+    <div class="panel"><div class="weights" id="weights"></div><div class="rank" id="rank"></div></div></section>
+  <section class="sec"><div class="sec-head"><h2>${T.map}</h2><p>${T.mapSub}</p></div>
+    <div class="mapgrid"><div class="panel" style="padding:8px"><div id="map"></div></div><div class="panel legend" id="legend"></div></div></section>
+  <section class="sec"><div class="sec-head"><h2>${T.hotels}</h2><p>${T.hotelsSub}</p></div><div class="cards" id="cards"></div></section>
+  <section class="sec"><div class="sec-head"><h2>${T.cmp}</h2><p>${T.cmpSub}</p></div><div class="panel cmp" id="cmp"></div></section>
+  ${(CITY.notes||[]).length?`<section class="sec"><div class="sec-head"><h2>${T.notes}</h2><p>${T.notesSub}</p></div><div class="notes" id="notes"></div></section>`:''}
+  <section class="sec"><div class="sec-head"><h2>${T.add}</h2><p>${T.addSub}</p></div>
+    <div class="panel form"><div class="fgrid">
+      <div class="f"><label for="fn">${T.fName}</label><input id="fn"></div>
+      <div class="f"><label for="fa">${T.fAddr}</label><input id="fa"></div>
+      <div class="f"><label for="fs">${T.fStation}</label><input id="fs"></div>
+      <div class="f"><label for="fc">${T.fLL}</label><input id="fc" placeholder="41.3856, 2.1745"></div>
+      <div class="f"><label for="fp">${T.fPrice}</label><input id="fp" type="number" min="0"></div>
+    </div><div class="form-foot"><button class="btn btn-go" id="addbtn">${T.create}</button><p class="hint">${T.saved}</p>
+      <button class="btn" id="resetbtn" style="margin-left:auto">${T.reset}</button></div></div>
+    <details class="export"><summary>${T.export}</summary><p class="hint" style="margin-top:10px">${T.exportHint}</p>
+      <pre id="dump"></pre><button class="btn" id="copybtn">${T.copy}</button><span class="ok" id="copied"></span></details>
+  </section>
+  <footer class="foot"><span>${TRIP.checked?esc(T.dataAsOf+' '+TRIP.checked)+' · ':''}${esc(TRIP.sourceNote||'')}</span>
+    <span>${T.made} <a href="${REPO}" target="_blank" rel="noopener">where-to-stay</a> · a Claude skill</span></footer>`;
+  if(MAP){MAP.remove();MAP=null;}
+}
+function renderAll(){renderWeights();renderRank();renderMap();renderCards();renderCompare();renderNotes();renderDump();}
+function renderLive(){renderRank();renderMapLayers();renderCompare();renderDump();}
+
+function rank(hs){return hs.map(h=>({h,o:overall(h,hs)})).sort((a,b)=>(b.o==null?-1:b.o)-(a.o==null?-1:a.o));}
+
+function renderWeights(){
+  $('weights').innerHTML=`<span class="wl">${T.weights}</span>`+['transit','reviews','price'].map(k=>
+    `<label class="wt">${T[k]} <input type="range" min="0" max="100" step="5" value="${W[k]}" data-w="${k}"><b>${W[k]}</b></label>`).join('');
+}
+function renderRank(){
+  const hs=hotels();const r=rank(hs);
+  if(!r.length){$('rank').innerHTML=`<div class="empty">—</div>`;return;}
+  const mini=v=>`<div class="mini"><span>${v==null?'—':v}</span><i><u style="width:${v||0}%;background:${scoreColor(v)}"></u></i></div>`;
+  $('rank').innerHTML=`<div class="rrow head"><span></span><span></span><span style="text-align:right">${T.overall}</span><span>${T.transit}</span><span>${T.reviews}</span><span>${T.price}</span><span style="text-align:right">${T.price}</span></div>`+
+  r.map((x,i)=>{const h=x.h,ts=transitScore(h),p=perNight(h);
+    return `<div class="rrow${i===0&&x.o!=null?' first':''}" data-sel="${esc(h.id)}">
+      <div class="rpos">${i+1}</div>
+      <div class="rn"><b>${esc(h.name)}${i===0&&x.o!=null&&r.length>1?`<span class="badge top">${T.top}</span>`:''}</b><span>${esc(h.area||h.station||'')}</span></div>
+      <div class="rall" style="color:${scoreColor(x.o)}">${x.o==null?'—':x.o}</div>
+      ${mini(ts.s)}${mini(reviewScore(h))}${mini(priceScore(h,hs))}
+      <div class="rprice">${p==null?'—':money(p,h.currency||TRIP.currency)}<em>${T.perNight}</em></div></div>`;}).join('');
+}
+
+/* ---------------- map ---------------- */
+function mapPoints(){
+  const hs=hotels().filter(hasLL);
+  const ds=dests().filter(hasLL);
+  if(!hs.length&&!ds.length) return {hs,ds,near:[],far:[]};
+  const base=hs.length?hs:ds;
+  const c={lat:base.reduce((a,h)=>a+h.lat,0)/base.length,lng:base.reduce((a,h)=>a+h.lng,0)/base.length};
+  const lim=CITY.mapRadiusKm||12;
+  const near=ds.filter(d=>km(c,d)<=lim), far=ds.filter(d=>km(c,d)>lim);
+  return {hs,ds,near,far,c};
+}
+function renderMap(){
+  const P=mapPoints();
+  const sel=hotels().find(h=>h.id===SEL);
+  const hs=hotels();
+  $('legend').innerHTML=`<h3>${T.hotels}</h3><div class="hpick">${rank(hs).map(x=>
+      `<button data-sel="${esc(x.h.id)}" aria-pressed="${x.h.id===SEL}">${esc(x.h.short||x.h.name)}<span>${x.o==null?'—':x.o}</span></button>`).join('')}</div>
+    <ul>
+      <li><span class="sw"><span class="hpin" style="display:block;width:11px;height:11px;margin:1px"></span></span><span>${T.legendH}</span></li>
+      <li><svg class="sw"><circle cx="7" cy="7" r="5.5" fill="var(--ink)"/></svg><span>${T.legendC}</span></li>
+      <li><svg class="sw"><circle cx="7" cy="7" r="4.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6"/></svg><span>${T.legendO}</span></li>
+      <li><svg class="sw" viewBox="0 0 14 14"><line x1="0" y1="10" x2="14" y2="4" stroke="#1E7A4B" stroke-width="3"/></svg><span>${T.legendLine}: ${T.band.map((b,i)=>`<b style="color:${['#1E7A4B','#3E9A62','#B8860B','#C9602F','#B3302A'][i]}">${b}</b>`).join(' · ')}</span></li>
+    </ul>
+    ${P.far.length?`<p class="far">${T.far}${P.far.map(d=>{const l=sel?leg(sel,d):null;return `<b>${esc(d.short||d.name)}</b>${l&&l.min!=null?` ${l.est?'≈':''}${hm(l.min)}`:''}`;}).join(' · ')}</p>`:''}`;
+  if(typeof L==='undefined'){renderSvgMap(P);return;}
+  if(!MAP){
+    MAP=L.map('map',{scrollWheelZoom:false,zoomControl:true,attributionControl:true});
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+      {maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(MAP);
+    MAPLAYERS=L.layerGroup().addTo(MAP);
+    const pts=P.hs.concat(P.near).map(p=>[p.lat,p.lng]);
+    if(pts.length>1) MAP.fitBounds(pts,{padding:[40,40]}); else if(pts.length) MAP.setView(pts[0],14); else MAP.setView([0,0],2);
+  }
+  renderMapLayers();
+}
+function renderMapLayers(){
+  if(!MAP||typeof L==='undefined') return;
+  MAPLAYERS.clearLayers();
+  const P=mapPoints();const sel=hotels().find(h=>h.id===SEL);
+  if(sel&&hasLL(sel)){
+    P.near.forEach(d=>{const l=leg(sel,d);if(l.min==null) return;const b=band(l.min);
+      L.polyline([[sel.lat,sel.lng],[d.lat,d.lng]],{color:b.hex,weight:3.5,opacity:.85,dashArray:l.est?'6 6':null}).addTo(MAPLAYERS);});
+  }
+  P.near.forEach(d=>{const core=d.weight==null||d.weight>0;
+    const l=sel&&hasLL(sel)?leg(sel,d):null;
+    const pill=l&&l.min!=null?`<span class="mpill" style="background:${band(l.min).hex}">${l.est?'≈':''}${l.min} ${T.min}</span>`:'';
+    L.circleMarker([d.lat,d.lng],{radius:core?6:5,color:core?'#101A22':'#7C8B96',weight:core?0:2,fillColor:core?'#101A22':'#fff',fillOpacity:1}).addTo(MAPLAYERS);
+    L.marker([d.lat,d.lng],{icon:L.divIcon({className:'',html:`<div class="mlab d${core?'':' opt'}">${esc(d.short||d.name)}${pill}</div>`,iconSize:null,iconAnchor:[-9,8]}),interactive:false}).addTo(MAPLAYERS);});
+  P.hs.forEach(h=>{const s=h.id===SEL;
+    const m=L.marker([h.lat,h.lng],{icon:L.divIcon({className:'',html:`<div class="hpin${s?' sel':''}"></div>`,iconSize:s?[18,18]:[14,14],iconAnchor:s?[9,9]:[7,7]}),zIndexOffset:s?1000:500}).addTo(MAPLAYERS);
+    m.on('click',()=>select(h.id));
+    L.marker([h.lat,h.lng],{icon:L.divIcon({className:'',html:`<div class="mlab">${esc(h.short||h.name)}</div>`,iconSize:null,iconAnchor:[-12,-6]}),interactive:false,zIndexOffset:s?1000:400}).addTo(MAPLAYERS);});
+}
+function renderSvgMap(P){ // offline fallback: simple projection, no tiles
+  const pts=P.hs.concat(P.near);if(!pts.length){$('map').innerHTML='';return;}
+  const la=pts.map(p=>p.lat),lo=pts.map(p=>p.lng);
+  const a0=Math.min(...la),a1=Math.max(...la),o0=Math.min(...lo),o1=Math.max(...lo);
+  const kx=Math.cos((a0+a1)/2*Math.PI/180),Wd=600,Hd=500,pad=50;
+  const sc=Math.min((Wd-2*pad)/((o1-o0)*kx||1e-3),(Hd-2*pad)/((a1-a0)||1e-3));
+  const X=p=>pad+(p.lng-o0)*kx*sc,Y=p=>Hd-pad-(p.lat-a0)*sc;
+  const sel=hotels().find(h=>h.id===SEL);let s='';
+  if(sel&&hasLL(sel)) P.near.forEach(d=>{const l=leg(sel,d);if(l.min==null) return;
+    s+=`<line x1="${X(sel)}" y1="${Y(sel)}" x2="${X(d)}" y2="${Y(d)}" stroke="${band(l.min).hex}" stroke-width="3"/>`+
+       `<text x="${(X(sel)+X(d))/2}" y="${(Y(sel)+Y(d))/2}" font-size="11" font-weight="700" fill="${band(l.min).hex}">${l.min}</text>`;});
+  P.near.forEach(d=>s+=`<circle cx="${X(d)}" cy="${Y(d)}" r="5" fill="var(--ink)"/><text x="${X(d)+8}" y="${Y(d)+4}" font-size="12" fill="var(--ink)">${esc(d.short||d.name)}</text>`);
+  P.hs.forEach(h=>s+=`<rect data-sel="${esc(h.id)}" x="${X(h)-6}" y="${Y(h)-6}" width="12" height="12" fill="${h.id===SEL?'var(--gold)':'var(--accent)'}" transform="rotate(45 ${X(h)} ${Y(h)})" style="cursor:pointer"/><text x="${X(h)+10}" y="${Y(h)-8}" font-size="12" font-weight="700" fill="var(--accent-ink)">${esc(h.short||h.name)}</text>`);
+  $('map').innerHTML=`<svg class="svgfallback" viewBox="0 0 ${Wd} ${Hd}">${s}</svg>`;
+}
+function select(id){SEL=id;
+  document.querySelectorAll('.hpick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sel===id));
+  if(typeof L==='undefined') renderMap(); else {renderMapLayers();renderMap();}
+}
+
+/* ---------------- cards ---------------- */
+function enOf(list,id,fallback){return (list||[]).find(x=>x.id===id)||fallback;}
+function enCity(){return TRIP_EN.cities.find(c=>c.id===CITY.id)||CITY;}
+function mapsUrl(h,d){const he=enOf(enCity().hotels,h.id,h),de=enOf(enCity().destinations,d.id,d);
+  return 'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(he.address||he.name)+
+  '&destination='+encodeURIComponent(de.query||(hasLL(de)?de.lat+','+de.lng:de.name))+'&travelmode=transit';}
+function priceNote(h){
+  const p=perNight(h);if(p==null) return T.noPrice;const c=h.currency||TRIP.currency||'';
+  return h.priceBasis==='total'? T.avgNight(nights())+money(p,c)+' '+T.perNight : T.nightsTotal(nights())+money(p*nights(),c);
+}
+function leaveTimes(h){
+  return (CITY.events||[]).map(ev=>{
+    const d=dests().find(x=>x.id===ev.dest);if(!d) return null;const l=leg(h,d);if(l.min==null) return null;
+    const buf=ev.buffer||0;
+    if(ev.type==='return'){
+      return {t:fmt(toMin(ev.at)+l.min+buf),d:ev.label,w:(ev.why||'').replace('{min}',l.min),alert:ev.alertOver!=null&&l.min>ev.alertOver,est:l.est};
+    }
+    return {t:fmt(toMin(ev.at)-l.min-buf),d:ev.label,w:(ev.why||'').replace('{min}',l.min),alert:ev.alertOver!=null&&l.min>ev.alertOver,est:l.est};
+  }).filter(Boolean);
+}
+function cardHTML(h,i,all){
+  const ts=transitScore(h),g=grade(ts.s),cur=h.currency||TRIP.currency||'';
+  const rows=dests().map(d=>{
+    const l=leg(h,d),bd=band(l.min),pct=l.min?Math.min(100,l.min/90*100):0;
+    return `<div class="row">
+      <div class="rname"><b>${esc(d.name)}</b><span>${esc([d.sub,d.when].filter(Boolean).join(' · '))}</span></div>
+      <div class="mins"><input type="number" min="0" max="900" class="${l.est?'est':''}" value="${l.min==null?'':l.min}" data-h="${esc(h.id)}" data-d="${esc(d.id)}" title="${l.est?esc(T.est):''}" aria-label="${esc(d.name)} (${T.min})"><u>${l.est?'≈':''}${T.min}</u></div>
+      <div class="bar"><i style="width:${pct.toFixed(1)}%;background:${bd.c}"></i></div>
+      <div class="rate"><span class="pill" style="background:${bd.bg};color:${bd.c}">${bd.l}</span></div>
+      <div class="via">${chips(l.lines)}${l.note?`<span>${esc(l.note)}</span>`:l.est?`<span class="todo">${esc(T.est)}</span>`:''}</div>
+      <a class="gm" href="${mapsUrl(h,d)}" target="_blank" rel="noopener" title="Google Maps" aria-label="Google Maps: ${esc(d.name)}">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 13 L13 3"/><path d="M6 3 h7 v7"/></svg></a></div>`;}).join('');
+  const rv=h.reviews;
+  const rev=rv?`<div class="rev"><h4>${T.reviewsLbl}${rv.checked?' · '+esc(rv.checked):''}</h4>
+    <div class="srcs">${(rv.sources||[]).map(s=>{const inner=`<b>${(+s.score).toFixed(1)}<span style="font-size:11px;color:var(--ink-3);font-weight:500">/${s.scale||10}</span></b><em>${esc(s.name)}${s.count?' · '+esc(s.count):''}</em>`;
+      return s.url?`<a class="src" href="${esc(s.url)}" target="_blank" rel="noopener">${inner}</a>`:`<span class="src">${inner}</span>`;}).join('')}
+      ${rv.area!=null?`<span class="src"><b style="color:${rv.area>=4?'var(--good)':rv.area>=3.5?'var(--ok)':'var(--warn)'}">${(+rv.area).toFixed(1)}<span style="font-size:11px;color:var(--ink-3);font-weight:500">/5</span></b><em>${T.area}</em></span>`:''}</div>
+    ${rv.sub&&Object.keys(rv.sub).length?`<div class="subs">${Object.keys(rv.sub).map(k=>{const v=rv.sub[k],c=v>=9.2?'var(--good)':v>=8.8?'var(--accent)':'var(--ok)';
+      const lab=T.sub[k]||k;return `<div class="sb"><span title="${esc(lab)}">${esc(lab)}</span><i><u style="width:${v*10}%;background:${c}"></u></i><b>${v}</b></div>`;}).join('')}</div>`:''}
+    ${rv.pros?`<p class="rgood"><s>${T.pros}</s><span>${prose(rv.pros)}</span></p>`:''}
+    ${rv.cons?`<p class="rbad"><s>${T.cons}</s><span>${prose(rv.cons)}</span></p>`:''}</div>`:'';
+  const sl=leaveTimes(h);
+  const he=enOf(enCity().hotels,h.id,h),q=encodeURIComponent(he.name+' '+(enCity().name||''));
+  const links=(h.links||[{label:'Booking',url:'https://www.booking.com/searchresults.html?ss='+q},{label:'Google Maps',url:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(he.name+' '+(he.address||''))}]).map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('');
+  return `<article class="card" id="card-${esc(h.id)}">
+    <div class="card-top">
+      <div><h3>${esc(h.name)}</h3>${h.address?`<p class="addr">${esc(h.address)}</p>`:''}
+        ${h.station?`<div class="station">${chips(h.lines)}<span>${esc(h.station)}</span></div>`:''}
+        ${links?`<div class="links">${links}</div>`:''}</div>
+      <div class="cell"><div class="mlabel">${T.priceLbl}</div>
+        <div class="prow"><span class="cur">${esc(cur)}</span><input class="pin" type="number" min="0" step="1" data-p="${esc(h.id)}" value="${h.price==null?'':h.price}" placeholder="—" aria-label="${T.price}">
+        <button class="tog" data-per="${esc(h.id)}">${h.priceBasis==='total'?T.total:T.night}</button></div>
+        <div class="pderiv" id="pd-${esc(h.id)}">${esc(priceNote(h))}</div></div>
+      <div class="cell score"><div class="mlabel">${T.transitLbl}</div>
+        <div class="score-n" id="sn-${esc(h.id)}" style="color:${ts.real<ts.n?'var(--ink-3)':g.c}">${ts.s==null?'—':ts.s}</div>
+        <div class="score-l" id="sl-${esc(h.id)}">${g.t}${ts.real<ts.n?' · '+T.filled(ts.real,ts.n):''}</div>
+        <button class="btn btn-del" data-del="${esc(h.id)}">${T.del}</button></div>
+    </div>
+    ${rev}
+    <div class="routes">${ts.real===0?`<div class="nodata">${T.noTransit}</div>`:''}${rows}</div>
+    ${sl.length?`<div class="sched"><h4>${T.leave}</h4><div class="slots">${sl.map(s=>
+      `<div class="slot${s.alert?' alert':''}"><div class="t">${s.est?'≈':''}${s.t}</div><div class="d">${esc(s.d)}</div><div class="w">${esc(s.w)}</div></div>`).join('')}</div></div>`:''}
+  </article>`;
+}
+function renderCards(){
+  const hs=hotels();
+  $('cards').innerHTML=hs.length?hs.map((h,i)=>cardHTML(h,i,hs)).join(''):`<div class="panel empty">—</div>`;
+}
+
+/* ---------------- time vs money ---------------- */
+function tripMinutes(h){
+  const legs=CITY.legs||{};let s=0;
+  for(const id in legs){const d=dests().find(x=>x.id===id);if(!d) continue;const l=leg(h,d);if(l.min==null) return null;s+=l.min*legs[id];}
+  return s;
+}
+function renderCompare(){
+  const box=$('cmp');const hs=hotels();const cur=TRIP.currency||'';
+  const legs=CITY.legs||{};
+  const legTxt=Object.keys(legs).map(id=>{const d=dests().find(x=>x.id===id);return d?`${d.short||d.name} ×${legs[id]}`:null;}).filter(Boolean).join(' · ');
+  const val=+(PATCH.timeValue!=null?PATCH.timeValue:(CITY.timeValue||0));
+  let html=`<div class="cmpctl"><label>${T.nights} <input type="number" id="nightsIn" min="1" max="60" value="${nights()}"></label>
+    <label>${T.worth} <input type="number" id="valIn" min="0" value="${val||''}" placeholder="0"> ${esc(cur)}${T.perHour}</label></div>
+    <p class="cmpnote">${T.cmpNote}${esc(legTxt)}</p>`;
+  const rows=hs.map(h=>{const p=perNight(h);return {h,t:tripMinutes(h),p:p==null?null:p*nights()};});
+  const ok=rows.filter(r=>r.t!=null&&r.p!=null);
+  const bad=rows.filter(r=>r.t==null||r.p==null);
+  if(!ok.length){box.innerHTML=html+`<p class="cmpnote">${T.cmpNone}</p>`;return;}
+  ok.forEach(r=>r.tc=r.p+r.t/60*val);
+  ok.sort((a,b)=>val?a.tc-b.tc:a.t-b.t);
+  const base=ok.reduce((m,r)=>r.p<m.p?r:m,ok[0]);
+  const best=val?ok[0]:null;
+  const maxT=Math.max(...ok.map(r=>r.t));
+  html+=ok.map(r=>{
+    const dP=r.p-base.p,dT=base.t-r.t;let tag='',v='';
+    const c=r.h.currency||cur;
+    if(r===base){tag=`<span class="tag" style="background:var(--good-bg);color:var(--good)">${T.cheapest}</span>`;}
+    else if(dT<=0){tag=`<span class="tag" style="background:var(--bad-bg);color:var(--bad)">${T.notWorth}</span>`;
+      v=T.slower(money(dP,c),dT===0?T.sameTime:T.slowerBy(hm(-dT)));}
+    else v=T.payMore(money(dP,c),hm(dT),money(dP/(dT/60),c));
+    if(best===r) tag+=` <span class="tag" style="background:var(--ok-bg);color:var(--gold)">${T.bestValue}</span>`;
+    const col=r===base?'var(--good)':dT<=0?'var(--bad)':'var(--accent)';
+    return `<div class="crw"><div class="nm">${esc(r.h.short||r.h.name)}</div>
+      <div class="hm" style="color:${col}">${hm(r.t)}</div>
+      <div class="tb"><i style="width:${(r.t/maxT*100).toFixed(1)}%;background:${col}"></i></div>
+      <div class="pz">${money(r.p,c)}${val?`<em>${T.trueCost} ${money(r.tc,c)}</em>`:''}</div>
+      <div class="vd">${tag}${tag&&v?'<br>':''}${v}</div></div>`;}).join('');
+  if(bad.length) html+=`<p class="cmpnote" style="margin:12px 0 0">${T.excluded}${bad.map(r=>esc(r.h.short||r.h.name)).join(', ')}</p>`;
+  box.innerHTML=html;
+}
+function renderNotes(){
+  const el=$('notes');if(!el) return;
+  el.innerHTML=(CITY.notes||[]).map(n=>`<div class="note ${esc(n.tone||'')}"><h4>${esc(n.title)}</h4>
+    ${n.chips?`<div class="cc">${chips(n.chips)}</div>`:''}
+    ${(Array.isArray(n.body)?n.body:[n.body]).filter(Boolean).map(p=>`<p>${prose(p)}</p>`).join('')}</div>`).join('');
+}
+function renderDump(){
+  const out=clone(RAW);const c=out.cities.find(x=>x.id===CITY.id);
+  c.hotels=hotelsOf(c).map(h=>{h=clone(h);for(const k in (h.transit||{})) delete h.transit[k].user;return h;});
+  c.nights=nights();
+  $('dump').textContent=JSON.stringify(out,null,1);
+}
+
+/* ---------------- events ---------------- */
+document.addEventListener('input',e=>{
+  const el=e.target;
+  if(el.dataset.w){W[el.dataset.w]=+el.value;el.nextElementSibling.textContent=el.value;
+    try{localStorage.setItem('wts:w:'+tripKey(),JSON.stringify(W));}catch(x){}
+    renderRank();renderMap();return;}
+  if(el.id==='nightsIn'){PATCH.nights=clamp(Math.round(+el.value)||1,1,60);savePatch(PATCH);
+    renderRank();document.querySelectorAll('[id^=pd-]').forEach(n=>{const h=hotels().find(x=>'pd-'+x.id===n.id);if(h) n.textContent=priceNote(h);});
+    renderCompareKeepFocus('nightsIn');renderDump();return;}
+  if(el.id==='valIn'){PATCH.timeValue=el.value===''?0:Math.max(0,+el.value);savePatch(PATCH);renderCompareKeepFocus('valIn');return;}
+  if(el.matches('.pin')){const id=el.dataset.p;edit(id,x=>x.price=el.value===''?null:Math.max(0,+el.value));
+    const h=hotels().find(x=>x.id===id);$('pd-'+id).textContent=priceNote(h);renderLive();renderMap();return;}
+  if(el.matches('.mins input')){const id=el.dataset.h,d=el.dataset.d;
+    edit(id,x=>{x.t=x.t||{};x.t[d]=el.value===''?null:Math.max(0,+el.value);});
+    el.classList.remove('est');
+    const h=hotels().find(x=>x.id===id),ts=transitScore(h),g=grade(ts.s);
+    $('sn-'+id).textContent=ts.s==null?'—':ts.s;$('sn-'+id).style.color=ts.real<ts.n?'var(--ink-3)':g.c;
+    $('sl-'+id).textContent=g.t+(ts.real<ts.n?' · '+T.filled(ts.real,ts.n):'');
+    const row=el.closest('.row'),v=el.value===''?null:+el.value,bd=band(v);
+    row.querySelector('.bar i').style.width=(v?Math.min(100,v/90*100):0)+'%';row.querySelector('.bar i').style.background=bd.c;
+    const p=row.querySelector('.pill');p.textContent=bd.l;p.style.background=bd.bg;p.style.color=bd.c;
+    renderLive();renderMap();}
+});
+function renderCompareKeepFocus(id){const pos=$(id).selectionStart;renderCompare();const n=$(id);n.focus();try{n.setSelectionRange(pos,pos);}catch(e){}}
+document.addEventListener('click',e=>{
+  const t=e.target;
+  const lb=t.closest('[data-lang]');if(lb){setLang(lb.dataset.lang);return;}
+  const tab=t.closest('[data-city]');if(tab){if(tab.dataset.city!==CITY.id){setCity(tab.dataset.city);scrollTo({top:0,behavior:'smooth'});}return;}
+  const s=t.closest('[data-sel]');
+  if(s){select(s.dataset.sel);if(s.classList.contains('rrow')){const c=$('card-'+s.dataset.sel);if(c) c.scrollIntoView({behavior:'smooth',block:'start'});}return;}
+  const per=t.closest('[data-per]');if(per){const id=per.dataset.per;const h=hotels().find(x=>x.id===id);
+    edit(id,x=>x.priceBasis=h.priceBasis==='total'?'night':'total');renderCards();renderLive();return;}
+  const del=t.closest('[data-del]');if(del){const id=del.dataset.del;const h=hotels().find(x=>x.id===id);
+    if(!confirm(T.delQ(h.name))) return;
+    const ai=PATCH.added.findIndex(x=>x.id===id);if(ai>=0) PATCH.added.splice(ai,1);else PATCH.removed.push(id);
+    savePatch(PATCH);if(SEL===id){const r=rank(hotels());SEL=r.length?r[0].h.id:null;}renderAll();return;}
+  if(t.id==='addbtn'){const n=$('fn').value.trim();if(!n){$('fn').focus();return;}
+    const c=$('fc').value.split(',').map(x=>parseFloat(x));
+    PATCH.added.push({id:'u'+Date.now(),name:n,address:$('fa').value.trim(),station:$('fs').value.trim(),lines:[],
+      lat:isFinite(c[0])?c[0]:undefined,lng:isFinite(c[1])?c[1]:undefined,
+      price:$('fp').value===''?null:+$('fp').value,priceBasis:'night',transit:{}});
+    savePatch(PATCH);renderAll();return;}
+  if(t.id==='resetbtn'){if(confirm(T.resetQ)){PATCH={edits:{},added:[],removed:[],nights:null};savePatch(PATCH);renderAll();}return;}
+  if(t.id==='copybtn'){const txt=$('dump').textContent;
+    (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{$('copied').textContent=T.copied;setTimeout(()=>$('copied').textContent='',2000);},
+      ()=>{const r=document.createRange();r.selectNodeContents($('dump'));getSelection().removeAllRanges();getSelection().addRange(r);});}
+});
+
+/* ---------------- viewer mode: no data embedded ---------------- */
+function dropZone(){
+  const U=I18N[(navigator.language||'').toLowerCase().startsWith('zh')?'zh':'en'];
+  $('title').textContent='Where to stay';
+  $('lede').innerHTML='Hotel shortlist → commute minutes, review scores and the real cost of “cheap but far”. Generated by the <a href="'+REPO+'">where-to-stay</a> Claude skill.';
+  $('app').innerHTML=`<label class="drop" id="dz"><p style="font-size:16px">${U.dropHint} <u style="cursor:pointer">${U.choose}</u></p>
+    <input type="file" accept=".json,application/json" id="fileIn" hidden></label>`;
+  const dz=$('dz');
+  const read=f=>f.text().then(t=>start(JSON.parse(t))).catch(err=>alert('Could not read that file: '+err.message));
+  $('fileIn').addEventListener('change',e=>e.target.files[0]&&read(e.target.files[0]));
+  ['dragover','dragenter'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add('on');}));
+  dz.addEventListener('dragleave',()=>dz.classList.remove('on'));
+  dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('on');e.dataTransfer.files[0]&&read(e.dataTransfer.files[0]);});
+}
+boot();
+</script>
+</body>
+</html>
