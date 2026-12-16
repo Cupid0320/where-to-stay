@@ -284,6 +284,7 @@ footer.foot{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);co
     <p class="eyebrow" id="eyebrow"></p>
     <h1 id="title"></h1>
     <p class="lede" id="lede"></p>
+    <p class="lede"><a id="installSkill" href="#"></a> · <a id="starSkill" href="#"></a></p>
   </div>
   <div class="topright">
     <div class="toprow"><div class="langsw" id="langsw" role="group" aria-label="Language"></div><div class="tabs" id="tabs" role="tablist"></div></div>
@@ -522,6 +523,10 @@ function setCity(id,keepSel){
   $('eyebrow').textContent=CITY.eyebrow||'';
   $('title').textContent=CITY.title||TRIP.title||'';
   $('lede').textContent=CITY.lede||'';
+  $('installSkill').href=REPO+'#install';
+  $('installSkill').textContent=LANG==='zh'?'用自己的行程比较酒店':'Compare hotels for your own trip';
+  $('starSkill').href=REPO;
+  $('starSkill').textContent=LANG==='zh'?'☆ 去 GitHub 收藏项目':'☆ Star on GitHub';
   $('tabs').innerHTML=TRIP.cities.length>1?TRIP.cities.map(c=>
     `<button role="tab" data-city="${esc(c.id)}" aria-selected="${c.id===id}">${esc(c.name)}${c.dates?`<em>${esc(c.dates)}</em>`:''}</button>`).join(''):'';
   $('days').innerHTML=(CITY.days||[]).map(d=>`<div class="day"><b>${esc(d.date||d[0])}</b><span>${esc(d.plan||d[1])}</span></div>`).join('');
