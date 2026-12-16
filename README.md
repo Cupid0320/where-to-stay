@@ -2,13 +2,20 @@
 
 # 🚇 where-to-stay
 
-**Stop picking hotels by star rating and a pin on a map.**<br>
-A Claude skill that checks how long it *actually* takes to get from each hotel to everywhere on your itinerary,<br>
-reads what guests say, and tells you what the price gap really buys you.
+Compare hotels by public transit time, guest reviews and price with a Claude Code and Codex skill.<br>
+按行程选酒店，比较每家酒店到机场、车站和景点的交通时间、房价与住客评分。
 
-Any city with public transport, anywhere in the world.
+**Which hotel would you pick for a 7:45 am bus from Shinjuku?**
 
-[**Live demo: Tokyo →**](https://Cupid0320.github.io/where-to-stay/tokyo.html) · [Europe](https://Cupid0320.github.io/where-to-stay/) · [Install](#install) · [How it scores](#how-it-scores)
+In our five-night Tokyo example, staying in Asakusa saves **¥40,000** over Shinjuku.<br>
+You leave **21 minutes earlier** for the Fuji bus, but get to your hotel **24 minutes faster** from Narita.
+
+[**Try Tokyo in English**](https://cupid0320.github.io/where-to-stay/tokyo.html?lang=en) · [**中文体验：东京四家酒店怎么选**](https://cupid0320.github.io/where-to-stay/tokyo.html?lang=zh) · [Europe](https://cupid0320.github.io/where-to-stay/) · [Install](#install)
+
+No sign-up. Drag the price slider and see which hotel wins.<br>
+Sample rates and weekday afternoon travel times. Check morning departures before booking.
+
+[View on skills.sh](https://skills.sh/cupid0320/where-to-stay/where-to-stay) · [How it scores](#how-it-scores) · Star this repo to save it for your next trip.
 
 ![where-to-stay demo: dragging the weight sliders re-ranks four Tokyo hotels, picking a hotel redraws its commute lines on the map, then the page switches to Chinese](assets/demo.gif)
 
@@ -142,7 +149,7 @@ Your edits live in the browser's `localStorage` as patches over Claude's data, s
 
 ## Contributing
 
-Ideas that would make it better: a GIF of the map interaction, more line-colour presets (Tokyo, London, Paris, NYC), a walking-only mode, cycling. Issues and PRs welcome.
+Ideas that would make it better: more line-colour presets (Tokyo, London, Paris, NYC), a walking-only mode, cycling. Issues and PRs welcome.
 
 If it saved you from a 62-minute hotel, **a ⭐ helps other travellers find it.**
 
