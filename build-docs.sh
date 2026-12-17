@@ -10,9 +10,12 @@ sed "s#__REPO__#${WTS_REPO:-Cupid0320/where-to-stay}#" $S/template/report.html >
 node --input-type=module <<'JS'
 import { readFileSync, writeFileSync } from 'node:fs';
 const marker = '<p class="lede" id="lede"></p>';
-const links = '<p class="lede"><a id="installSkill" href="#"></a> · <a id="starSkill" href="#"></a></p>';
+const links = '<p class="lede"><a id="installSkill" href="#"></a> · <a id="starSkill" href="#"></a> · <a id="tripGuide" href="#"></a></p>';
 const render = "  $('lede').textContent=CITY.lede||'';";
 const actions = `
+  const guideCity = {tyo:'tokyo', bcn:'barcelona', bud:'budapest', vie:'vienna'}[CITY.id];
+  $('tripGuide').href='stay-'+guideCity+'-'+LANG+'.html';
+  $('tripGuide').textContent=LANG==='zh'?'调整出行次数':'Change trip counts';
   $('installSkill').href=REPO+'#install';
   $('installSkill').textContent=LANG==='zh'?'用自己的行程比较酒店':'Compare hotels for your own trip';
   $('starSkill').href=REPO;
@@ -26,3 +29,4 @@ for (const file of ['docs/tokyo.html', 'docs/index.html']) {
 JS
 rm -f docs/zh.html
 touch docs/.nojekyll
+node build-guides.mjs

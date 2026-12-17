@@ -23,6 +23,18 @@ Sample rates and weekday afternoon travel times. Check morning departures before
 
 ---
 
+## Try your own route mix
+
+Change how often you visit each stop to compare total travel time. No install or account required.<br>
+调整每个目的地的往返次数，看看住哪家酒店更省时间。无需安装。
+
+| English | 中文 |
+| --- | --- |
+| [Tokyo](https://cupid0320.github.io/where-to-stay/stay-tokyo-en.html) | [东京](https://cupid0320.github.io/where-to-stay/stay-tokyo-zh.html) |
+| [Barcelona](https://cupid0320.github.io/where-to-stay/stay-barcelona-en.html) | [巴塞罗那](https://cupid0320.github.io/where-to-stay/stay-barcelona-zh.html) |
+| [Budapest](https://cupid0320.github.io/where-to-stay/stay-budapest-en.html) | [布达佩斯](https://cupid0320.github.io/where-to-stay/stay-budapest-zh.html) |
+| [Vienna](https://cupid0320.github.io/where-to-stay/stay-vienna-en.html) | [维也纳](https://cupid0320.github.io/where-to-stay/stay-vienna-zh.html) |
+
 ## The problem
 
 Every hotel says *"great location, close to everything."* Then you find out the "10 minutes to the centre" hotel needs two changes to reach the airport, the cheap one is a 62-minute ride from the fireworks you came for, and the station named after the beach is the one farthest from it.

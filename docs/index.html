@@ -284,7 +284,7 @@ footer.foot{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);co
     <p class="eyebrow" id="eyebrow"></p>
     <h1 id="title"></h1>
     <p class="lede" id="lede"></p>
-    <p class="lede"><a id="installSkill" href="#"></a> · <a id="starSkill" href="#"></a></p>
+    <p class="lede"><a id="installSkill" href="#"></a> · <a id="starSkill" href="#"></a> · <a id="tripGuide" href="#"></a></p>
   </div>
   <div class="topright">
     <div class="toprow"><div class="langsw" id="langsw" role="group" aria-label="Language"></div><div class="tabs" id="tabs" role="tablist"></div></div>
@@ -523,6 +523,9 @@ function setCity(id,keepSel){
   $('eyebrow').textContent=CITY.eyebrow||'';
   $('title').textContent=CITY.title||TRIP.title||'';
   $('lede').textContent=CITY.lede||'';
+  const guideCity = {tyo:'tokyo', bcn:'barcelona', bud:'budapest', vie:'vienna'}[CITY.id];
+  $('tripGuide').href='stay-'+guideCity+'-'+LANG+'.html';
+  $('tripGuide').textContent=LANG==='zh'?'调整出行次数':'Change trip counts';
   $('installSkill').href=REPO+'#install';
   $('installSkill').textContent=LANG==='zh'?'用自己的行程比较酒店':'Compare hotels for your own trip';
   $('starSkill').href=REPO;
